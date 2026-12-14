@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
 <meta name="robots" content="noindex, nofollow">
-<!-- ✏️ Name shown in link previews (the browser tab follows the title on the page) -->
-<title>Soirée d'été · Zomeravond</title>
-<meta name="description" content="Infos pratiques et RSVP · Praktische info en RSVP">
+<title>VictorRenéeSoirée</title>
+<meta name="description" content="VictorRenéeSoirée · RSVP">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 80'%3E%3Cg fill='none' stroke='%23c93a24' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='28' cy='56' r='19'/%3E%3Ccircle cx='100' cy='56' r='19'/%3E%3Cpath d='M28 56H58L50 26ZM50 26H88M58 56L91 34M86 22L100 56M77 12h12'/%3E%3C/g%3E%3C/svg%3E">
 <script>
   // Picks French or Dutch before the page draws: ?lang=nl in the link, then the guest's last choice, then their browser language.
@@ -21,178 +20,118 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:only light;
-  --bg:light-dark(#ffffff,#171110);
-  --ink:light-dark(#22140f,#f6ece8);
-  --soft:light-dark(#6d5a53,#bfaaa2);
-  --line:light-dark(#eadfd9,#3a2a27);
-  --chip:light-dark(#f7efeb,#251b19);
-  --field:#c93a24;
-  --sun:light-dark(#ffd36e,#e8b64a);
-  --indigo:light-dark(#2b2d7c,#14153a);
-  --gift:light-dark(#ffd36e,#2c2108);
-  --gift-ink:light-dark(#241a05,#f8e7bd);
-  --accent:light-dark(#2b2d7c,#ffd36e);
-  --accent-ink:light-dark(#ffffff,#241a05)}
+:root{color-scheme:only light;--ink:#22140f;--soft:#6d5a53;--line:#eadfd9;--chip:#f7efeb;--field:#c93a24;--sun:#ffd36e;--indigo:#2b2d7c}
 html[lang=fr] body [lang=nl],html[lang=nl] body [lang=fr]{display:none!important}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
-h2{font-size:clamp(32px,6vw,48px);margin-bottom:18px}
-h3{font-size:22px;line-height:1.2}
-p{margin:0 0 14px}
-a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
-.band{padding:clamp(56px,9vw,100px) 0}
-.lead{font-size:19px;max-width:62ch}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:12px;font:700 17px/1 Figtree,system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
-.btn.sun{background:var(--sun);color:#241a05}
-.btn.line{background:transparent;color:inherit;border:1.5px solid currentColor}
-.btn:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
-.sample{margin:0;padding:10px 16px;background:var(--sun);color:#241a05;font-size:14px;text-align:center}
-body:not([data-sample]) .sample{display:none}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1{font:600 clamp(36px,6.5vw,60px)/1.05 Fraunces,Georgia,serif;margin:0 0 14px}
+h2{font:600 clamp(24px,4.5vw,32px)/1.15 Fraunces,Georgia,serif;margin:0 0 12px}
+p{margin:0 0 8px}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+.wrap{max-width:880px;margin:0 auto;padding:0 clamp(16px,4vw,28px)}
+.band{padding:clamp(32px,6vw,52px) 0}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:0;border-radius:10px;font:700 16px/1 Figtree,system-ui,sans-serif;text-decoration:none;background:var(--sun);color:#241a05;cursor:pointer}
+.btn.dark{background:var(--indigo);color:#fff}
+.btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.soon{color:var(--soft)}
+.ico{width:28px;height:18px;flex:none}
 
-/* top bar + language switch */
+/* top bar */
 .top{background:var(--indigo);color:#fff}
-.top .wrap{display:flex;align-items:center;gap:14px;min-height:64px}
-.top .name{font:600 19px/1.1 Fraunces,Georgia,serif;text-decoration:none;flex:none}
-.top nav{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
-.top nav a{flex:none;padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:500;color:#fff;opacity:.88}
-.top nav a:hover{opacity:1;background:rgb(255 255 255 / .1)}
-.top .btn{min-height:44px;padding:0 18px;font-size:16px;flex:none}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:56px}
+.top .name{display:inline-flex;align-items:center;gap:8px;margin-right:auto;font:600 17px/1.1 Fraunces,Georgia,serif;text-decoration:none}
+.top .ico{color:var(--sun)}
+.top .btn{min-height:38px;padding:0 14px;font-size:15px}
 .lang{display:inline-flex;flex:none;padding:3px;border-radius:99px;background:rgb(0 0 0 / .28)}
-.lang button{min-width:46px;min-height:38px;border:0;border-radius:99px;background:none;color:#fff;font:700 14px/1 Figtree,system-ui,sans-serif;cursor:pointer}
+.lang button{min-width:42px;min-height:38px;border:0;border-radius:99px;background:none;color:#fff;font:700 13px/1 Figtree,system-ui,sans-serif;cursor:pointer}
 .lang button[aria-pressed=true]{background:#fff;color:#22140f}
-@media(min-width:900px){.top{position:sticky;top:0;z-index:10}}
-@media(max-width:700px){.top .wrap{flex-wrap:wrap;gap:6px 10px;padding-block:8px}.top .name{margin-right:auto}.top nav{order:3;flex-basis:100%;margin:0 -12px}}
-@media(max-width:440px){.top .btn{display:none}}
+@media(max-width:420px){.top .btn{display:none}}
 
 /* hero */
-.hero{background:var(--field);color:#fff;position:relative;overflow:hidden}
-.lights{display:block;width:100%;height:clamp(70px,12vw,140px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;padding-bottom:clamp(56px,8vw,96px)}
-.hero h1{font-size:clamp(42px,8vw,80px);margin:6px 0 22px}
-.hero .kicker{font-size:19px;font-weight:500;margin:0}
-.facts{display:grid;gap:6px;margin:0 0 26px;font-size:19px;font-weight:500}
-.facts .k{opacity:.82;display:inline-block;width:5.4em;font-weight:400}
-.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.due{margin:14px 0 0;font-size:16px;opacity:.92}
-.cal{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:18px}
-.cal button,.cal a{background:none;border:0;padding:8px 0;color:#fff;font:600 15px Figtree,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.badge{position:relative;justify-self:center;width:min(100%,340px);aspect-ratio:1;border-radius:50%;background:var(--sun);color:#241a05;display:grid;place-content:center;text-align:center}
-.badge>div{position:relative}
+.hero{background:var(--field);color:#fff;overflow:hidden}
+.lights{display:block;width:100%;height:clamp(56px,9vw,100px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,5vw,48px);align-items:center;padding-bottom:clamp(32px,6vw,56px)}
+.hero p{font-size:17px;font-weight:600}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:18px}
+.due{font-size:15px;opacity:.9}
+.cal{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:10px}
+.cal a,.cal button{background:none;border:0;padding:6px 0;color:#fff;font:600 14px Figtree,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.badge{position:relative;width:clamp(160px,23vw,230px);aspect-ratio:1;border-radius:50%;background:var(--sun);color:#241a05;display:grid;place-content:center;text-align:center}
+.badge>div{position:relative;text-shadow:0 0 2px var(--sun),0 0 4px var(--sun),0 0 8px var(--sun)}
+.badge .d{font:600 clamp(52px,8vw,84px)/.9 Fraunces,Georgia,serif}
+.badge .m{font:600 clamp(15px,2vw,19px)/1.2 Fraunces,Georgia,serif}
+.badge .left{margin-top:6px;justify-self:center;padding:4px 10px;border-radius:99px;background:#241a05;color:var(--sun);font-size:12px;font-weight:700;text-shadow:none}
 .wheel{position:absolute;inset:0;width:100%;height:100%}
 .spin{transform-box:fill-box;transform-origin:center;animation:spin 60s linear infinite}
-.badge .d,.badge .m,.badge .t{text-shadow:0 0 2px var(--sun),0 0 4px var(--sun),0 0 8px var(--sun)}
 @keyframes spin{to{transform:rotate(360deg)}}
-.road{position:relative;height:clamp(70px,9vw,100px);margin-top:calc(-1 * clamp(44px,6vw,80px))}
-.road::after{content:"";position:absolute;left:0;right:0;bottom:16px;border-top:3px dashed rgb(255 255 255 / .4)}
-.bike{position:absolute;bottom:15px;left:clamp(16px,6vw,80px);width:clamp(96px,11vw,136px);height:auto;color:#fff}
-.ico{display:inline-block;width:34px;height:21px;flex:none;vertical-align:middle}
-.top .name{display:inline-flex;align-items:center;gap:10px}
-.top .name .ico{color:var(--sun)}
-.badge .d{font:600 clamp(80px,14vw,140px)/.9 Fraunces,Georgia,serif}
-.badge .m{font:600 clamp(22px,3vw,28px)/1.2 Fraunces,Georgia,serif}
-.badge .t{font-weight:600;margin-top:6px}
-.badge .left{margin-top:10px;font-size:15px;font-weight:600;background:#241a05;color:var(--sun);border-radius:99px;padding:6px 14px;justify-self:center}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.badge{width:250px;order:-1}.badge .d{font-size:84px}.badge .left{font-size:13px;padding:5px 12px;margin-top:8px}}
+@media(max-width:560px){.hero .wrap{grid-template-columns:1fr}.badge{width:170px;order:-1;justify-self:center}}
 
-/* theme */
-.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,64px);align-items:start}
-@media(max-width:760px){.cols{grid-template-columns:1fr}}
-.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px 0 8px}
-.sw{border-radius:14px;aspect-ratio:1/1.15;display:flex;align-items:flex-end;padding:10px;font-weight:600;font-size:14px;border:1px solid rgb(0 0 0 / .08)}
-.dress{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.dress li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;padding:16px 18px;background:var(--chip);border-radius:14px}
-.dress b{display:block}
-.dot{width:12px;height:12px;border-radius:50%;margin-top:8px;background:var(--field)}
-.dot.no{background:transparent;border:2px solid var(--soft)}
-.dress .ico{width:30px;height:19px;margin-top:4px;color:var(--field)}
-.how li.fav{background:var(--sun);color:#241a05}
-.how li.fav b{display:flex;align-items:center;gap:8px}
-
-/* programme */
-.prog{background:var(--indigo);color:#fff}
-.prog .lead{opacity:.9}
-.timeline{list-style:none;margin:32px 0 0;padding:0;display:grid}
-.timeline li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:0 24px;position:relative;padding-bottom:26px}
-.timeline li::before{content:"";position:absolute;left:calc(5.5em + 11px);top:10px;bottom:-6px;width:2px;background:rgb(255 255 255 / .25)}
-.timeline li:last-child::before{display:none}
-.timeline time{font:600 24px/1.2 Fraunces,Georgia,serif;color:var(--sun)}
-.timeline .body{padding-left:26px;position:relative}
-.timeline .body::before{content:"";position:absolute;left:-1px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--sun);transform:translateX(-50%) translateX(12px)}
-.timeline h3{margin:0 0 4px}
-.timeline p{margin:0;opacity:.88}
-.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:20px}
-.act{background:rgb(255 255 255 / .08);border-radius:16px;padding:20px}
-.act svg{width:40px;height:40px;margin-bottom:10px}
-.act p{margin:0;opacity:.88;font-size:16px}
-.prog h3.sub{margin-top:28px;font-size:26px}
+/* info list */
+.info{margin:0;padding:clamp(28px,5vw,44px) 0 clamp(20px,4vw,32px)}
+.info>div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.info>div:last-child{border-bottom:0}
+.info dt{font-weight:700}
+.info dd{margin:0}
+@media(max-width:560px){.info>div{grid-template-columns:1fr}}
 
 /* location */
-.addr{font:600 clamp(24px,3.4vw,30px)/1.25 Fraunces,Georgia,serif;margin:0 0 20px;font-style:normal}
-.loc-btns{display:flex;flex-wrap:wrap;gap:10px}
-.loc-btns .line{color:var(--ink)}
-.how{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.how li{padding:16px 18px;border-radius:14px;background:var(--chip)}
-.how b{display:block;margin-bottom:2px}
-.how p{margin:0}
-.copied{font-size:15px;color:var(--soft);align-self:center}
+#location{border-top:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,40px);align-items:start}
+@media(max-width:640px){.cols{grid-template-columns:1fr}}
+.addr{font:600 clamp(20px,3vw,24px)/1.3 Fraunces,Georgia,serif;margin:0 0 16px;font-style:normal}
+.loc-btns{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.copied{font-size:14px;color:var(--soft)}
+.stib{margin-top:14px;color:var(--soft);font-size:15px}
+.how{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.how li{background:var(--chip);border-radius:12px;padding:12px 14px}
+.how b{display:flex;align-items:center;gap:8px}
+.how .ico{color:var(--field)}
+.how p{margin:2px 0 0;font-size:15px}
 
 /* gifts */
-.gifts{background:var(--gift);color:var(--gift-ink)}
-.gifts .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,5vw,56px);align-items:center}
-.gifts svg{width:clamp(110px,18vw,200px);height:auto}
-@media(max-width:640px){.gifts .wrap{grid-template-columns:1fr}}
+.gifts{background:var(--sun);color:#241a05}
+.gw{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,4vw,36px);align-items:start}
+.heart{width:clamp(64px,10vw,100px);height:auto}
+.charities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 10px}
+.charity{background:rgb(255 255 255 / .6);border-radius:12px;padding:12px 14px}
+.charity a{font-weight:700}
+.charity p{margin:2px 0 0;font-size:15px}
+.gifts .soon{color:#5a4518;margin:0}
+@media(max-width:560px){.gw,.charities{grid-template-columns:1fr}}
 
 /* faq */
-.faq{max-width:780px}
 details{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:60px;padding:14px 0;font-weight:600;font-size:18px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px;padding:10px 0;font-weight:700}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font:400 28px/1 Figtree,sans-serif;color:var(--soft);flex:none}
+summary::after{content:"+";font:400 24px/1 Figtree,sans-serif;color:var(--soft);flex:none}
 details[open] summary::after{content:"–"}
-details p{margin:0 0 18px;color:var(--soft);max-width:65ch}
+details p{margin:0 0 14px;color:var(--soft)}
 
-/* final call */
+/* closing call */
 .final{background:var(--field);color:#fff;text-align:center}
-.final h2{font-size:clamp(36px,7vw,64px)}
-.final p{font-size:19px;opacity:.92;margin-bottom:26px}
-footer{background:var(--indigo);color:#fff;text-align:center;padding:22px 16px;font-size:15px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+.final p{opacity:.92;margin-bottom:16px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
-<!-- ✏️ When you've replaced all the sample text below, delete  data-sample  from the next line.
-     HOW TO EDIT: every text appears twice, once with lang="fr" and once with lang="nl". Change both. -->
-<body data-sample>
-<!-- The bike drawing, reused wherever <use href="#bike"> appears -->
+<!-- HOW TO EDIT: every text appears twice, once with lang="fr" and once with lang="nl". Change both. -->
+<body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="bike" viewBox="0 0 130 80">
-    <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="28" cy="56" r="20"/><circle cx="100" cy="56" r="20"/>
       <path d="M28 56H58L50 26ZM50 26L49 22M42 22h14M50 26H88M58 56L91 34M86 22L100 56M86 22L83 12M77 12h12"/>
-      <circle cx="58" cy="56" r="4"/><path d="M58 56l5 8"/>
-      <path d="M92 20h22l-3 14H95z"/>
     </g>
   </symbol>
 </svg>
-<p class="sample"><span lang="fr">Contenu d'exemple : modifiez les textes dans index.html (voir le README), puis supprimez data-sample pour masquer cette barre.</span><span lang="nl">Voorbeeldinhoud: pas de teksten aan in index.html (zie README) en verwijder daarna data-sample om deze balk te verbergen.</span></p>
 
 <header class="top">
   <div class="wrap">
-    <a class="name" href="#top"><svg class="ico" aria-hidden="true"><use href="#bike"/></svg><span lang="fr">Soirée d'été</span><span lang="nl">Zomeravond</span></a>
-    <nav aria-label="Sections">
-      <a href="#theme"><span lang="fr">Thème</span><span lang="nl">Thema</span></a>
-      <a href="#programme"><span lang="fr">Programme</span><span lang="nl">Programma</span></a>
-      <a href="#location"><span lang="fr">Lieu</span><span lang="nl">Locatie</span></a>
-      <a href="#gifts"><span lang="fr">Cadeaux</span><span lang="nl">Cadeaus</span></a>
-      <a href="#faq"><span lang="fr">Questions</span><span lang="nl">Vragen</span></a>
-    </nav>
-    <a class="btn sun" href="rsvp.html">RSVP</a>
+    <a class="name" href="#top"><svg class="ico" aria-hidden="true"><use href="#bike"/></svg>VictorRenéeSoirée</a>
+    <a class="btn" href="rsvp.html">RSVP</a>
     <div class="lang" role="group" aria-label="Langue · Taal">
       <button type="button" data-set="fr" lang="fr-BE" title="Français">FR</button>
       <button type="button" data-set="nl" lang="nl-BE" title="Nederlands">NL</button>
@@ -201,39 +140,35 @@ footer{background:var(--indigo);color:#fff;text-align:center;padding:22px 16px;f
 </header>
 
 <main>
-  <!-- ✏️ HERO: title, date and place.
-       data-start / data-end feed the countdown and "Add to calendar" (format YYYY-MM-DDTHH:MM, local time) -->
-  <section class="hero" id="top" data-start="2027-06-19T19:00" data-end="2027-06-20T01:00">
+  <!-- ✏️ DATE AND PLACE: change the date in the two lines below, in the yellow wheel, and on rsvp.html.
+       data-start / data-end feed the countdown and "Add to calendar" (format YYYY-MM-DDTHH:MM, local time).
+       data-place is the address used by the map button, the copy button and the calendar entry. -->
+  <section class="hero" id="top" data-start="2027-06-19T18:00" data-end="2027-06-20T01:00" data-place="Place des Bienfaiteurs, 1030 Schaerbeek">
     <svg class="lights" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true">
       <path id="wire" d="M-10 18 Q300 150 600 40 Q900 150 1210 18" fill="none" stroke="rgb(0 0 0 / .35)" stroke-width="2.5"/>
       <g id="bulbs"></g>
     </svg>
     <div class="wrap">
       <div>
-        <p class="kicker"><span lang="fr">Vous êtes invités à une</span><span lang="nl">Je bent uitgenodigd op een</span></p>
-        <h1 id="title"><span lang="fr">Soirée d'été au hangar à bateaux</span><span lang="nl">Zomeravond in het botenhuis</span></h1>
-        <div class="facts">
-          <div><span class="k"><span lang="fr">Quand</span><span lang="nl">Wanneer</span></span><span lang="fr">Samedi 19 juin 2027, de 19 h jusque tard</span><span lang="nl">Zaterdag 19 juni 2027, vanaf 19 uur tot laat</span></div>
-          <div><span class="k"><span lang="fr">Où</span><span lang="nl">Waar</span></span>Le Vieux Hangar, Bruxelles</div>
-        </div>
+        <h1 id="title">Victor<wbr>Renée<wbr>Soirée</h1>
+        <p><span lang="fr">Samedi 19 juin 2027, dès 18&nbsp;h</span><span lang="nl">Zaterdag 19 juni 2027, vanaf 18 uur</span></p>
+        <p><span lang="fr">Dans un bar de notre rue, près de la place des Bienfaiteurs (Schaerbeek)</span><span lang="nl">In een café in onze straat, vlak bij het Weldoenersplein (Schaarbeek)</span></p>
         <div class="cta">
-          <a class="btn sun" href="rsvp.html"><span lang="fr">Je réponds</span><span lang="nl">Laat het ons weten</span></a>
-          <a class="btn line" href="#programme"><span lang="fr">Voir le programme</span><span lang="nl">Bekijk het programma</span></a>
+          <a class="btn" href="rsvp.html"><span lang="fr">Je réponds</span><span lang="nl">Laat het ons weten</span></a>
+          <span class="due"><span lang="fr">avant le 1er mars</span><span lang="nl">vóór 1 maart</span></span>
         </div>
-        <p class="due"><span lang="fr">Merci de répondre avant le <strong>1er juin 2027</strong>.</span><span lang="nl">Graag antwoorden vóór <strong>1 juni 2027</strong>.</span></p>
         <div class="cal">
           <a id="gcal" href="#" target="_blank" rel="noopener"><span lang="fr">Ajouter à Google Agenda</span><span lang="nl">Toevoegen aan Google Agenda</span></a>
           <button type="button" id="ics"><span lang="fr">Ajouter à Apple / Outlook</span><span lang="nl">Toevoegen aan Apple / Outlook</span></button>
         </div>
       </div>
       <div class="badge" aria-hidden="true">
-        <!-- Bike wheel: laced spokes (added by the script), hub and valve turn; rim and tyre stay put -->
         <svg class="wheel" viewBox="-170 -170 340 340">
           <defs>
             <radialGradient id="fade">
-              <stop offset="0" style="stop-color:var(--sun)" stop-opacity=".94"/>
-              <stop offset=".6" style="stop-color:var(--sun)" stop-opacity=".82"/>
-              <stop offset="1" style="stop-color:var(--sun)" stop-opacity="0"/>
+              <stop offset="0" stop-color="#ffd36e" stop-opacity=".94"/>
+              <stop offset=".6" stop-color="#ffd36e" stop-opacity=".82"/>
+              <stop offset="1" stop-color="#ffd36e" stop-opacity="0"/>
             </radialGradient>
           </defs>
           <g class="spin">
@@ -243,196 +178,123 @@ footer{background:var(--indigo);color:#fff;text-align:center;padding:22px 16px;f
           </g>
           <circle r="128" fill="url(#fade)"/>
           <circle r="146" fill="none" stroke="#5b5346" stroke-width="8"/>
-          <circle r="142.5" fill="none" stroke="rgb(255 255 255 / .35)" stroke-width="1.5"/>
           <circle r="158" fill="none" stroke="#241a05" stroke-width="16"/>
-          <circle class="spin" r="163" fill="none" stroke="#4d3d1e" stroke-width="3" stroke-dasharray="3 6"/>
         </svg>
         <div class="d">19</div>
         <div class="m"><span lang="fr">juin 2027</span><span lang="nl">juni 2027</span></div>
-        <div class="t"><span lang="fr">dès 19 h</span><span lang="nl">vanaf 19 uur</span></div>
         <div class="left" id="left" hidden></div>
       </div>
     </div>
-    <div class="road" aria-hidden="true">
-      <svg class="bike" viewBox="0 0 130 80">
-        <use href="#bike"/>
-        <circle cx="97" cy="17" r="4.5" fill="#ffd36e"/><circle cx="104" cy="14" r="4.5" fill="#fff"/><circle cx="111" cy="17" r="4.5" fill="#ffd36e"/>
-      </svg>
-    </div>
   </section>
 
-  <!-- ✏️ THEME & DRESS CODE -->
-  <section class="band" id="theme">
-    <div class="wrap cols">
+  <!-- ✏️ PRACTICAL INFO: one row per topic -->
+  <div class="wrap">
+    <dl class="info">
       <div>
-        <h2><span lang="fr">Thème : jardin d'été</span><span lang="nl">Thema: zomertuin</span></h2>
-        <p class="lead" lang="fr">Imaginez de longues soirées dorées, des guirlandes lumineuses au-dessus de l'eau, des vélos fleuris et une grande table dressée. Venez en couleurs : voici les teintes de notre décoration.</p>
-        <p class="lead" lang="nl">Denk aan lange gouden avonden, lichtjes boven het water, fietsen vol bloemen en een lange gedekte tafel. Kom in kleur: dit zijn de tinten waarmee we versieren.</p>
-        <div class="swatches">
-          <div class="sw" style="background:#c93a24;color:#fff"><span lang="fr">Corail</span><span lang="nl">Koraal</span></div>
-          <div class="sw" style="background:#ffd36e;color:#241a05"><span lang="fr">Soleil</span><span lang="nl">Zon</span></div>
-          <div class="sw" style="background:#2b2d7c;color:#fff">Indigo</div>
-          <div class="sw" style="background:#f6efe6;color:#241a05"><span lang="fr">Lin</span><span lang="nl">Linnen</span></div>
-        </div>
+        <dt><span lang="fr">Boissons</span><span lang="nl">Drankjes</span></dt>
+        <dd><span lang="fr">Les premiers verres sont offerts, ensuite chacun paie les siens.</span><span lang="nl">De eerste drankjes zijn van ons, daarna betaalt iedereen zelf.</span></dd>
       </div>
       <div>
-        <h3 style="margin-bottom:14px"><span lang="fr">Tenue : chic d'été</span><span lang="nl">Dresscode: zomers chic</span></h3>
-        <ul class="dress">
-          <li><span class="dot"></span><div><b><span lang="fr">À porter</span><span lang="nl">Wel doen</span></b><span lang="fr">Lin, coton, couleurs vives et motifs fleuris. Tout ce que vous porteriez à une garden-party.</span><span lang="nl">Linnen, katoen, felle kleuren en bloemenprints. Alles wat je naar een tuinfeest zou dragen.</span></div></li>
-          <li><span class="dot"></span><div><b><span lang="fr">À prévoir</span><span lang="nl">Meebrengen</span></b><span lang="fr">Une veste légère ou un châle : il fait plus frais au bord de l'eau après le coucher du soleil.</span><span lang="nl">Een lichte jas of sjaal. Na zonsondergang wordt het frisser aan het water.</span></div></li>
-          <li><span class="dot no"></span><div><b><span lang="fr">À éviter</span><span lang="nl">Liever niet</span></b><span lang="fr">Les talons aiguilles : la soirée se passe surtout sur l'herbe et sur un ponton en bois.</span><span lang="nl">Naaldhakken. Het grootste deel van de avond speelt zich af op gras en houten vlonders.</span></div></li>
-          <li><svg class="ico" aria-hidden="true"><use href="#bike"/></svg><div><b>Bonus</b><span lang="fr">Venez à vélo et fleurissez-le : le plus beau vélo gagne un prix.</span><span lang="nl">Kom met de fiets en versier hem met bloemen: de mooiste fiets wint een prijs.</span></div></li>
-        </ul>
+        <dt><span lang="fr">À manger</span><span lang="nl">Eten</span></dt>
+        <dd><span lang="fr">Petites bouchées, pas de repas.</span><span lang="nl">Hapjes, geen maaltijd.</span></dd>
       </div>
-    </div>
-  </section>
-
-  <!-- ✏️ PROGRAMME & ACTIVITIES -->
-  <section class="band prog" id="programme">
-    <div class="wrap">
-      <h2><span lang="fr">Programme</span><span lang="nl">Programma</span></h2>
-      <p class="lead" lang="fr">Arrivez quand cela vous convient, mais ne manquez pas le dîner. Les horaires sont indicatifs.</p>
-      <p class="lead" lang="nl">Kom wanneer het je past, maar mis het diner niet. De uren zijn bij benadering.</p>
-      <ol class="timeline">
-        <li><time>19:00</time><div class="body">
-          <h3><span lang="fr">Apéritif sur le ponton</span><span lang="nl">Welkomstdrankje op de steiger</span></h3>
-          <p lang="fr">Bulles, limonade et petites bouchées au coucher du soleil.</p>
-          <p lang="nl">Bubbels, limonade en hapjes terwijl de zon ondergaat.</p></div></li>
-        <li><time>19:45</time><div class="body">
-          <h3><span lang="fr">Course de lenteur à vélo</span><span lang="nl">Slakkenrace op de fiets</span></h3>
-          <p lang="fr">Le dernier arrivé gagne, sans poser le pied à terre. Vélos fournis, fous rires garantis.</p>
-          <p lang="nl">Wie als laatste over de meet komt, wint, zonder voet aan de grond. Fietsen voorzien, lachen gegarandeerd.</p></div></li>
-        <li><time>20:30</time><div class="body">
-          <h3><span lang="fr">Dîner à la grande tablée</span><span lang="nl">Diner aan de lange tafel</span></h3>
-          <p lang="fr">Un menu d'été à partager. Signalez vos régimes alimentaires dans votre réponse.</p>
-          <p lang="nl">Een zomers deelmenu. Laat dieetwensen weten in je antwoord.</p></div></li>
-        <li><time>22:00</time><div class="body">
-          <h3><span lang="fr">On danse dans le hangar</span><span lang="nl">Dansen in het botenhuis</span></h3>
-          <p lang="fr">D'abord un groupe live, puis un DJ jusque tard.</p>
-          <p lang="nl">Eerst een liveband, daarna een dj tot laat.</p></div></li>
-        <li><time>00:30</time><div class="body">
-          <h3><span lang="fr">Dernier verre</span><span lang="nl">Laatste drankje</span></h3>
-          <p lang="fr">Des taxis peuvent être réservés au bar, et des lampes de vélo attendent ceux qui rentrent en pédalant.</p>
-          <p lang="nl">Aan de bar kun je een taxi laten bellen, en er liggen fietslampjes klaar voor wie naar huis trapt.</p></div></li>
-      </ol>
-
-      <h3 class="sub"><span lang="fr">Et aussi pendant la soirée</span><span lang="nl">Ook die avond</span></h3>
-      <div class="acts">
-        <div class="act">
-          <svg viewBox="0 0 40 40" fill="none" stroke="#ffd36e" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="14" cy="26" r="7"/><circle cx="27" cy="22" r="4" fill="#ffd36e"/><path d="M6 36h30"/></svg>
-          <h3><span lang="fr">Jeux sur la pelouse</span><span lang="nl">Spelletjes op het gras</span></h3>
-          <p lang="fr">Pétanque, croquet et jenga géant sur l'herbe.</p>
-          <p lang="nl">Petanque, croquet en reuzenjenga op het gazon.</p>
-        </div>
-        <div class="act">
-          <svg viewBox="0 0 40 40" fill="none" stroke="#ffd36e" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="30" height="21" rx="4"/><circle cx="20" cy="21.5" r="6"/><path d="M14 11l2-4h8l2 4"/></svg>
-          <h3><span lang="fr">Coin photo</span><span lang="nl">Fotohoek</span></h3>
-          <p lang="fr">Accessoires, décor et appareil instantané. Repartez avec votre photo.</p>
-          <p lang="nl">Props, een achtergrond en een instantcamera. Neem je foto mee naar huis.</p>
-        </div>
-        <div class="act">
-          <svg viewBox="0 0 40 40" fill="none" stroke="#ffd36e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6c5 7 9 10 9 17a9 9 0 0 1-18 0c0-4 2-6 4-8 0 4 2 5 3 5 0-5-1-9 2-14z"/><path d="M8 36l24-4M8 32l24 4"/></svg>
-          <h3><span lang="fr">Feu de camp</span><span lang="nl">Kampvuur</span></h3>
-          <p lang="fr">Chamallows et plaids au bord de l'eau après le dîner.</p>
-          <p lang="nl">Marshmallows en dekentjes aan het water na het diner.</p>
-        </div>
+      <div>
+        <dt>Dress code</dt>
+        <dd><span lang="fr">Venez comme vous êtes, avec une lumière de vélo.</span><span lang="nl">Kom zoals je bent, met een fietslicht.</span></dd>
       </div>
-    </div>
-  </section>
+    </dl>
+  </div>
 
-  <!-- ✏️ LOCATION & GETTING THERE -->
+  <!-- ✏️ LOCATION: once you know the bar, change the address below and data-place at the top -->
   <section class="band" id="location">
     <div class="wrap cols">
       <div>
         <h2><span lang="fr">Lieu</span><span lang="nl">Locatie</span></h2>
-        <!-- The map, calendar and copy buttons use this address, so keep it accurate -->
-        <address class="addr" id="address">Le Vieux Hangar<br>Quai des Saules 14<br>1000 Bruxelles</address>
+        <address class="addr"><span lang="fr">Un bar de notre rue<br>près de la place des Bienfaiteurs<br>1030 Schaerbeek</span><span lang="nl">Een café in onze straat<br>vlak bij het Weldoenersplein<br>1030 Schaarbeek</span></address>
         <div class="loc-btns">
-          <a class="btn" id="maps" href="https://www.google.com/maps/search/?api=1&query=Le%20Vieux%20Hangar%2C%20Quai%20des%20Saules%2014%2C%201000%20Bruxelles" target="_blank" rel="noopener"><span lang="fr">Ouvrir dans Google Maps</span><span lang="nl">Openen in Google Maps</span></a>
+          <a class="btn dark" id="maps" href="https://www.google.com/maps/search/?api=1&amp;query=Place%20des%20Bienfaiteurs%2C%201030%20Schaerbeek" target="_blank" rel="noopener"><span lang="fr">Ouvrir dans Google Maps</span><span lang="nl">Openen in Google Maps</span></a>
           <button class="btn line" type="button" id="copy"><span lang="fr">Copier l'adresse</span><span lang="nl">Adres kopiëren</span></button>
           <span class="copied" id="copied" role="status" aria-live="polite"></span>
         </div>
+        <p class="stib"><span lang="fr">Horaires et itinéraires :</span><span lang="nl">Dienstregeling en routes:</span> <a href="https://www.stib-mivb.be" target="_blank" rel="noopener">stib-mivb.be</a></p>
       </div>
       <ul class="how">
-        <li class="fav"><b><svg class="ico" aria-hidden="true"><use href="#bike"/></svg><span lang="fr">À vélo</span><span lang="nl">Met de fiets</span></b>
-          <p lang="fr">La meilleure façon de venir ! Parking vélos surveillé à l'entrée, avec pompe et kit de réparation.</p>
-          <p lang="nl">De beste manier om te komen! Bewaakte fietsenstalling aan de ingang, met pomp en herstelkit.</p></li>
-        <li><b><span lang="fr">En voiture</span><span lang="nl">Met de auto</span></b>
-          <p lang="fr">Parking gratuit à côté du hangar, fléché depuis le quai. Les places sont limitées : pensez au covoiturage.</p>
-          <p lang="nl">Gratis parking naast het botenhuis, bewegwijzerd vanaf de kaai. Er is beperkt plaats, dus carpool als het kan.</p></li>
-        <li><b><span lang="fr">En train</span><span lang="nl">Met de trein</span></b>
-          <p lang="fr">La gare est à 12 minutes à pied le long du canal. Le chemin est éclairé, mais une lampe de poche peut servir au retour.</p>
-          <p lang="nl">Het station ligt op 12 minuten wandelen langs het kanaal. Het pad is verlicht, maar een zaklamp kan handig zijn voor de terugweg.</p></li>
-        <li><b><span lang="fr">Accessibilité</span><span lang="nl">Toegankelijkheid</span></b>
-          <p lang="fr">Le hangar et la pelouse sont de plain-pied. Le ponton est accessible par une rampe douce.</p>
-          <p lang="nl">Het botenhuis en het gazon zijn drempelvrij. De steiger heeft een zachte helling.</p></li>
+        <li><b>Tram</b>
+          <p lang="fr">Lignes 25 et 62, arrêt Bienfaiteurs. Depuis la gare du Nord ou Rogier : tram 25 direction Boondael. Depuis la gare de Meiser : tram 25 direction Rogier.</p>
+          <p lang="nl">Lijnen 25 en 62, halte Weldoeners. Vanaf Brussel-Noord of Rogier: tram 25 richting Boondaal. Vanaf station Meiser: tram 25 richting Rogier.</p></li>
+        <li><b>Bus</b>
+          <p lang="fr">Ligne 65, arrêt Bienfaiteurs, depuis la gare Centrale ou Madou (direction Machelen). La nuit : Noctis N04, les nuits de vendredi et samedi.</p>
+          <p lang="nl">Lijn 65, halte Weldoeners, vanaf Brussel-Centraal of Madou (richting Machelen). 's Nachts: Noctis N04, op vrijdag- en zaterdagnacht.</p></li>
+        <li><b><svg class="ico" aria-hidden="true"><use href="#bike"/></svg><span lang="fr">Vélo</span><span lang="nl">Fiets</span></b>
+          <p lang="fr">Station Villo! Bienfaiteurs tout près.</p>
+          <p lang="nl">Villo!-station Weldoeners vlakbij.</p></li>
+        <li><b><span lang="fr">Voiture</span><span lang="nl">Auto</span></b>
+          <p lang="fr">Se garer est difficile dans le quartier : privilégiez les transports en commun ou le vélo.</p>
+          <p lang="nl">Parkeren is moeilijk in de buurt: kies liever het openbaar vervoer of de fiets.</p></li>
       </ul>
     </div>
   </section>
 
   <!-- ✏️ GIFTS -->
   <section class="band gifts" id="gifts">
-    <div class="wrap">
-      <svg viewBox="0 0 120 120" aria-hidden="true">
-        <rect x="16" y="50" width="88" height="62" rx="6" fill="#c93a24"/>
-        <rect x="10" y="36" width="100" height="20" rx="5" fill="#ef8547"/>
-        <rect x="54" y="36" width="12" height="76" fill="#2b2d7c"/>
-        <path d="M60 36c-6-16-30-22-30-8 0 8 18 8 30 8zM60 36c6-16 30-22 30-8 0 8-18 8-30 8z" fill="none" stroke="#2b2d7c" stroke-width="7" stroke-linejoin="round"/>
+    <div class="wrap gw">
+      <svg class="heart" viewBox="0 0 120 110" aria-hidden="true">
+        <path d="M60 104C24 78 6 58 6 34 6 18 18 6 34 6c11 0 20 6 26 16C66 12 75 6 86 6c16 0 28 12 28 28 0 24-18 44-54 70z" fill="#c93a24"/>
+        <path d="M30 30c3-7 9-10 15-10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/>
       </svg>
       <div>
-        <h2><span lang="fr">Cadeaux</span><span lang="nl">Cadeaus</span></h2>
-        <p class="lead" lang="fr">Votre présence est le plus beau des cadeaux, vraiment. Si vous souhaitez tout de même offrir quelque chose, une urne pour les cartes vous attendra à l'entrée. Merci de ne pas apporter de paquets : il n'y a pas de place pour les ranger au bord de l'eau.</p>
-        <p class="lead" lang="nl">Jullie aanwezigheid is het mooiste cadeau, echt waar. Wil je toch iets geven, dan staat er aan de ingang een doos voor kaartjes. Breng liever geen pakjes mee: aan het water is er geen plek om ze te bewaren.</p>
+        <h2><span lang="fr">Pas de cadeaux, merci</span><span lang="nl">Geen cadeaus, bedankt</span></h2>
+        <p><span lang="fr">Votre présence nous suffit. Si vous souhaitez marquer le coup, faites plutôt un don à l'une de ces associations :</span><span lang="nl">Jullie aanwezigheid is genoeg. Wil je toch iets doen, steun dan liever een van deze organisaties:</span></p>
+        <div class="charities">
+          <div class="charity">
+            <a href="https://www.komoptegenkanker.be" target="_blank" rel="noopener">Kom op tegen Kanker</a>
+            <p><span lang="fr">Recherche, prévention et soutien aux patients atteints de cancer.</span><span lang="nl">Onderzoek, preventie en steun aan mensen met kanker.</span></p>
+          </div>
+          <div class="charity">
+            <a href="https://www.citytoocean.org" target="_blank" rel="noopener">City to Ocean</a>
+            <p><span lang="fr">Pour des cours d'eau propres et pleins de vie, à partir du canal de Bruxelles.</span><span lang="nl">Voor propere waterlopen vol leven, te beginnen bij het Brusselse kanaal.</span></p>
+          </div>
+        </div>
+        <!-- ✏️ Replace with your group collection link or bank account details -->
+        <p class="soon"><span lang="fr">Les détails pour donner suivent.</span><span lang="nl">Hoe je kunt geven, volgt nog.</span></p>
       </div>
     </div>
   </section>
 
   <!-- ✏️ QUESTIONS: copy a <details> block to add one -->
   <section class="band" id="faq">
-    <div class="wrap faq">
-      <h2><span lang="fr">Questions fréquentes</span><span lang="nl">Veelgestelde vragen</span></h2>
-      <details><summary><span lang="fr">Puis-je venir avec quelqu'un ?</span><span lang="nl">Mag ik iemand meebrengen?</span></summary>
-        <p lang="fr">Oui. Indiquez-le dans le formulaire de réponse avec le nom de la personne, pour que nous prévoyions assez de couverts.</p>
-        <p lang="nl">Ja. Duid het aan in het antwoordformulier en vul de naam in, zodat we genoeg plaatsen aan tafel voorzien.</p></details>
-      <details><summary><span lang="fr">Les enfants sont-ils les bienvenus ?</span><span lang="nl">Zijn kinderen welkom?</span></summary>
-        <p lang="fr">C'est une soirée entre adultes : profitez-en pour souffler un peu.</p>
-        <p lang="nl">Het is een avond voor volwassenen, dus geniet van een avondje vrij.</p></details>
-      <details><summary><span lang="fr">J'ai un régime particulier ou des allergies</span><span lang="nl">Ik heb dieetwensen of allergieën</span></summary>
-        <p lang="fr">Indiquez-le dans le champ « message » du formulaire de réponse, nous transmettrons au traiteur.</p>
-        <p lang="nl">Vermeld ze in het berichtveld van het antwoordformulier, dan geven we ze door aan de traiteur.</p></details>
-      <details><summary><span lang="fr">Et s'il pleut ?</span><span lang="nl">En als het regent?</span></summary>
-        <p lang="fr">Le dîner et la fête se déplacent à l'intérieur du hangar. Prévoyez une veste pour le ponton dans tous les cas.</p>
-        <p lang="nl">Dan verhuizen diner en feest naar binnen in het botenhuis. Breng hoe dan ook een jas mee voor de steiger.</p></details>
-      <details><summary><span lang="fr">Puis-je modifier ma réponse ?</span><span lang="nl">Kan ik mijn antwoord wijzigen?</span></summary>
-        <p lang="fr">Oui, jusqu'au 1er juin. Remplissez à nouveau le formulaire avec le même nom : votre nouvelle réponse remplace l'ancienne.</p>
-        <p lang="nl">Ja, tot 1 juni. Vul het formulier opnieuw in met dezelfde naam, dan vervangt je nieuwe antwoord het vorige.</p></details>
+    <div class="wrap">
+      <h2><span lang="fr">Questions</span><span lang="nl">Vragen</span></h2>
+      <details><summary><span lang="fr">Puis-je venir à plusieurs ?</span><span lang="nl">Mag ik met meerdere personen komen?</span></summary>
+        <p lang="fr">Oui ! Indiquez simplement dans le formulaire combien vous serez.</p>
+        <p lang="nl">Ja! Geef in het formulier gewoon aan met hoeveel jullie komen.</p></details>
+      <details><summary><span lang="fr">Puis-je changer ma réponse ?</span><span lang="nl">Kan ik mijn antwoord wijzigen?</span></summary>
+        <p lang="fr">Oui, jusqu'au 1er mars : remplissez à nouveau le formulaire avec le même nom.</p>
+        <p lang="nl">Ja, tot 1 maart: vul het formulier opnieuw in met dezelfde naam.</p></details>
     </div>
   </section>
 
   <section class="band final">
     <div class="wrap">
       <h2><span lang="fr">Serez-vous des nôtres ?</span><span lang="nl">Ben jij erbij?</span></h2>
-      <p lang="fr">Répondez avant le 1er juin 2027. Cela prend moins d'une minute.</p>
-      <p lang="nl">Laat het ons weten vóór 1 juni 2027. Het duurt nog geen minuut.</p>
-      <a class="btn sun" href="rsvp.html"><span lang="fr">Je réponds</span><span lang="nl">Laat het ons weten</span></a>
+      <p><span lang="fr">Répondez avant le 1er mars.</span><span lang="nl">Laat het ons weten vóór 1 maart.</span></p>
+      <a class="btn" href="rsvp.html"><span lang="fr">Je réponds</span><span lang="nl">Laat het ons weten</span></a>
     </div>
   </section>
 </main>
 
-<footer><span lang="fr">Soirée d'été au hangar à bateaux · 19 juin 2027</span><span lang="nl">Zomeravond in het botenhuis · 19 juni 2027</span></footer>
-
 <script>
 {
   const T = {
-    fr: { days: n => `Plus que ${n} jours`, tomorrow: 'C’est demain !', today: 'C’est aujourd’hui !', copied: 'Adresse copiée', rsvp: 'Infos et RSVP : ' },
+    fr: { days: n => `Plus que ${n} jours`, tomorrow: 'C’est demain !', today: 'C’est aujourd’hui !', copied: 'Adresse copiée', rsvp: 'Infos et RSVP : ' },
     nl: { days: n => `Nog ${n} dagen`, tomorrow: 'Morgen al!', today: 'Vandaag!', copied: 'Adres gekopieerd', rsvp: 'Info en RSVP: ' }
   };
   const $ = id => document.getElementById(id);
   const root = document.documentElement;
   const L = () => root.lang === 'nl' ? 'nl' : 'fr';
   const hero = $('top');
-  const place = $('address').innerText.replace(/\s*\n\s*/g, ', ').trim();
-  const titleText = () => $('title').querySelector(`[lang="${L()}"]`).textContent.trim();
+  const place = hero.dataset.place;
+  const titleText = () => $('title').textContent.trim();
 
   // Local date-time from "YYYY-MM-DDTHH:MM" (no time-zone shift)
   const parse = s => { const [d, t = '00:00'] = s.split('T'); const [y, m, dd] = d.split('-').map(Number); const [h, mi] = t.split(':').map(Number); return new Date(y, m - 1, dd, h, mi); };
@@ -440,7 +302,6 @@ footer{background:var(--indigo);color:#fff;text-align:center;padding:22px 16px;f
   const p2 = n => String(n).padStart(2, '0');
   const stamp = d => d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + 'T' + p2(d.getHours()) + p2(d.getMinutes()) + '00';
   const pageUrl = location.href.split(/[?#]/)[0];
-
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const day = new Date(start); day.setHours(0, 0, 0, 0);
   const daysLeft = Math.round((day - today) / 86400000);
@@ -462,7 +323,6 @@ footer{background:var(--indigo);color:#fff;text-align:center;padding:22px 16px;f
       + '&details=' + encodeURIComponent(t.rsvp + pageUrl + '?lang=' + L());
     $('copied').textContent = '';
   }
-
   for (const b of document.querySelectorAll('[data-set]')) {
     b.addEventListener('click', () => {
       root.lang = b.dataset.set;
@@ -470,6 +330,12 @@ footer{background:var(--indigo);color:#fff;text-align:center;padding:22px 16px;f
       render();
     });
   }
+
+  $('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(place); $('copied').textContent = T[L()].copied; }
+    catch (e) { $('copied').textContent = place; }
+    setTimeout(() => { $('copied').textContent = ''; }, 2500);
+  });
 
   $('ics').addEventListener('click', () => {
     const esc = s => s.replace(/[\\,;]/g, m => '\\' + m).replace(/\n/g, '\\n');
@@ -486,17 +352,11 @@ footer{background:var(--indigo);color:#fff;text-align:center;padding:22px 16px;f
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   });
 
-  $('copy').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(place); $('copied').textContent = T[L()].copied; }
-    catch (e) { $('copied').textContent = place; }
-    setTimeout(() => { $('copied').textContent = ''; }, 2500);
-  });
-
   const ns = 'http://www.w3.org/2000/svg';
   const el = (tag, attrs) => { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
   const f = n => n.toFixed(1);
 
-  // Wheel spokes: 32, laced so neighbouring spokes cross like on a real bike wheel
+  // Wheel spokes, laced so neighbouring spokes cross like on a real bike wheel
   const spokes = $('spokes');
   for (let i = 0; i < 32; i++) {
     const a = i * Math.PI / 16, b = a + (i % 2 ? 1 : -1) * Math.PI * 3 / 8;

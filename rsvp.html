@@ -22,87 +22,63 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:only light;
-  --field:#d9432b;
-  --shape:#f08a4b;
-  --shape2:#ffd36e;
-  --card:light-dark(#ffffff,#1d1514);
-  --ink:light-dark(#22140f,#f6ece8);
-  --soft:light-dark(#6d5a53,#bfaaa2);
-  --line:light-dark(#e6d9d3,#3d2c28);
-  --chip:light-dark(#f7efeb,#2a1e1c);
-  --accent:light-dark(#2b2d7c,#ffd36e);
-  --accent-ink:light-dark(#ffffff,#241a05);
-  --err:light-dark(#b3261e,#ff8a80)}
+:root{color-scheme:only light;--field:#d9432b;--shape:#f08a4b;--shape2:#ffd36e;--ink:#22140f;--soft:#6d5a53;--line:#e6d9d3;--chip:#f7efeb;--accent:#2b2d7c;--err:#b3261e}
 html[lang=fr] body [lang=nl],html[lang=nl] body [lang=fr]{display:none!important}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;min-height:100vh;background:var(--field);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;display:grid;place-items:center;padding:76px 16px 48px;position:relative}
+body{margin:0;min-height:100vh;background:var(--field);color:var(--ink);font:15px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;display:grid;place-items:center;padding:64px 16px 32px;position:relative}
 .deco{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-.lang{position:absolute;top:16px;right:16px;display:inline-flex;padding:3px;border-radius:99px;background:rgb(0 0 0 / .28);z-index:2}
-.lang button{min-width:46px;min-height:38px;border:0;border-radius:99px;background:none;color:#fff;font:700 14px/1 Figtree,system-ui,sans-serif;cursor:pointer}
+.lang{position:absolute;top:14px;right:14px;display:inline-flex;padding:3px;border-radius:99px;background:rgb(0 0 0 / .28);z-index:2}
+.lang button{min-width:42px;min-height:38px;border:0;border-radius:99px;background:none;color:#fff;font:700 13px/1 Figtree,system-ui,sans-serif;cursor:pointer}
 .lang button[aria-pressed=true]{background:#fff;color:#22140f}
 .lang button:focus-visible{outline:3px solid #ffd36e;outline-offset:2px}
-main{position:relative;width:100%;max-width:560px;background:var(--card);border-radius:22px;padding:clamp(24px,6vw,44px);box-shadow:0 24px 60px rgb(0 0 0 / .22)}
-.back{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0 8px;color:var(--accent);font-weight:600;text-decoration:none}
+main{position:relative;width:100%;max-width:440px;background:#fff;border-radius:18px;padding:clamp(20px,5vw,30px);box-shadow:0 18px 44px rgb(0 0 0 / .2)}
+.back{display:inline-flex;align-items:center;min-height:40px;margin:-8px 0 4px;color:var(--accent);font-weight:600;text-decoration:none}
 .back:hover{text-decoration:underline}
 .back:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
-.kicker{margin:0 0 6px;color:var(--soft);font-weight:500}
-.mini{display:block;width:78px;height:48px;margin:0 0 6px;color:var(--accent)}
-h1{font:600 clamp(32px,7.5vw,46px)/1.05 Fraunces,Georgia,serif;margin:0 0 18px}
-.facts{display:grid;gap:4px;margin:0 0 6px;padding:0;list-style:none}
-.facts li{display:flex;gap:10px;align-items:baseline}
-.facts b{font-weight:600;flex:none;width:5.2em;color:var(--soft)}
-.due{margin:14px 0 0;padding:10px 14px;background:var(--chip);border-radius:10px;font-size:15px}
-hr{border:0;border-top:1px solid var(--line);margin:26px 0}
-form{display:grid;gap:22px}
-fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
-legend,label.t{font-weight:600;padding:0;margin-bottom:10px}
-.opt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.opt label{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-weight:500;transition:border-color .15s,background .15s}
+h1{font:600 clamp(26px,6vw,34px)/1.1 Fraunces,Georgia,serif;margin:0 0 8px}
+.meta{margin:0;color:var(--soft)}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+form{display:grid;gap:16px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+legend,label.t{font-weight:600;padding:0;margin-bottom:6px}
+.opt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opt label{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;font-weight:600;transition:border-color .15s,background .15s}
 .opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.opt label:has(input:checked){border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.opt label:has(input:checked){border-color:var(--accent);background:var(--accent);color:#fff}
 .opt label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
 .f{display:grid}
 .f small{color:var(--soft);font-weight:400}
-.hint{margin:6px 0 0;color:var(--soft);font-size:14px}
-input[type=text],input[type=email],textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
-textarea{min-height:96px;resize:vertical}
-input[type=text]:focus,input[type=email]:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(--accent) 35%,transparent);border-color:var(--accent)}
+.hint{margin:4px 0 0;color:var(--soft);font-size:13px}
+.step{display:flex;align-items:center;gap:8px}
+.step input[type=number]{width:72px;text-align:center;font-weight:700;-moz-appearance:textfield;appearance:textfield}
+.step input::-webkit-inner-spin-button,.step input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+button.sbtn{width:44px;min-height:44px;padding:0;font-size:22px;font-weight:600;background:#fff;color:var(--accent);border:1.5px solid var(--line)}
+input[type=text],input[type=email],input[type=number],textarea{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;width:100%}
+textarea{min-height:68px;resize:vertical}
+input[type=text]:focus,input[type=email]:focus,input[type=number]:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(--accent) 35%,transparent);border-color:var(--accent)}
 [aria-invalid=true]{border-color:var(--err)!important}
-.err{color:var(--err);font-size:14px;margin:6px 0 0}
+.err{color:var(--err);font-size:13px;margin:4px 0 0}
 .err:empty{display:none}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.reveal{display:grid;gap:22px}
-button{font:600 17px/1 Figtree,system-ui,sans-serif;min-height:54px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);cursor:pointer;padding:0 22px}
+.reveal{display:grid;gap:16px}
+button{font:700 16px/1 Figtree,system-ui,sans-serif;min-height:48px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer;padding:0 20px}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 button:disabled{opacity:.6;cursor:progress}
 button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.status{margin:0;font-size:15px}
+.status{margin:0;font-size:14px}
 .status.bad{color:var(--err)}
 .status:empty{display:none}
-#done h2{font:600 clamp(28px,6vw,38px)/1.1 Fraunces,Georgia,serif;margin:0 0 10px}
-#done p{margin:0 0 14px}
-.sum{list-style:none;margin:0 0 22px;padding:14px 16px;background:var(--chip);border-radius:12px;display:grid;gap:4px}
+#done h2{font:600 clamp(22px,5vw,28px)/1.15 Fraunces,Georgia,serif;margin:0 0 8px}
+#done p{margin:0 0 10px}
+.sum{list-style:none;margin:0 0 16px;padding:12px 14px;background:var(--chip);border-radius:10px;display:grid;gap:2px}
 .sum span{color:var(--soft)}
-.note{margin:0 0 20px;padding:10px 14px;border-radius:10px;background:var(--shape2);color:#241a05;font-size:14px}
-.priv{margin:22px 0 0;color:var(--soft);font-size:13px;text-align:center}
+.note{margin:0 0 14px;padding:8px 12px;border-radius:8px;background:var(--shape2);color:#241a05;font-size:13px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <!-- HOW TO EDIT: every text appears twice, once with lang="fr" and once with lang="nl". Change both. -->
 <body>
-<!-- The bike drawing, reused wherever <use href="#bike"> appears -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="bike" viewBox="0 0 130 80">
-    <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="28" cy="56" r="20"/><circle cx="100" cy="56" r="20"/>
-      <path d="M28 56H58L50 26ZM50 26L49 22M42 22h14M50 26H88M58 56L91 34M86 22L100 56M86 22L83 12M77 12h12"/>
-      <circle cx="58" cy="56" r="4"/><path d="M58 56l5 8"/>
-      <path d="M92 20h22l-3 14H95z"/>
-    </g>
-  </symbol>
-</svg>
 <svg class="deco" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <g transform="translate(90 120)" fill="none" stroke="var(--shape)">
     <circle r="138" stroke-width="24"/><circle r="68" stroke-width="120" stroke-dasharray="3 14.8"/><circle r="12" fill="var(--shape)"/>
@@ -124,20 +100,15 @@ button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--li
 </div>
 
 <main>
-  <a class="back" href="./"><span lang="fr">← Infos de la soirée</span><span lang="nl">← Info over het feest</span></a>
+  <a class="back" href="./"><span lang="fr">← Infos</span><span lang="nl">← Info</span></a>
 
   <!-- Preview banner: shown only until SCRIPT_URL is filled in at the bottom of this file -->
   <p class="note" id="demo" hidden><span lang="fr">Mode aperçu : les réponses ne sont pas encore enregistrées. Voir le README pour connecter votre Google Sheet.</span><span lang="nl">Voorbeeldmodus: antwoorden worden nog niet opgeslagen. Zie de README om je Google Sheet te koppelen.</span></p>
 
   <!-- ✏️ EVENT DETAILS: edit these lines -->
-  <svg class="mini" aria-hidden="true"><use href="#bike"/></svg>
-  <p class="kicker"><span lang="fr">Vous êtes invités à une</span><span lang="nl">Je bent uitgenodigd op een</span></p>
-  <h1 id="title"><span lang="fr">Soirée d'été au hangar à bateaux</span><span lang="nl">Zomeravond in het botenhuis</span></h1>
-  <ul class="facts">
-    <li><b><span lang="fr">Quand</span><span lang="nl">Wanneer</span></b><span lang="fr">Samedi 19 juin 2027, dès 19 h</span><span lang="nl">Zaterdag 19 juni 2027, vanaf 19 uur</span></li>
-    <li><b><span lang="fr">Où</span><span lang="nl">Waar</span></b><span>Le Vieux Hangar, Quai des Saules 14, 1000 Bruxelles</span></li>
-  </ul>
-  <p class="due"><span lang="fr">Merci de répondre avant le <strong>1er juin</strong>.</span><span lang="nl">Graag antwoorden vóór <strong>1 juni</strong>.</span></p>
+  <h1 id="title">Victor<wbr>Renée<wbr>Soirée</h1>
+  <p class="meta"><span lang="fr">Samedi 19 juin 2027, dès 18&nbsp;h · près de la place des Bienfaiteurs</span><span lang="nl">Zaterdag 19 juni 2027, vanaf 18 uur · vlak bij het Weldoenersplein</span></p>
+  <p class="meta"><span lang="fr">Répondez avant le 1er mars.</span><span lang="nl">Antwoord vóór 1 maart.</span></p>
   <!-- end of event details -->
 
   <hr>
@@ -153,31 +124,26 @@ button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--li
       <legend><span lang="fr">Serez-vous des nôtres ?</span><span lang="nl">Ben je erbij?</span></legend>
       <div class="opt">
         <label><input type="radio" name="attending" value="yes"><span lang="fr">Oui, je serai là</span><span lang="nl">Ja, ik kom</span></label>
-        <label><input type="radio" name="attending" value="no"><span lang="fr">Malheureusement, je ne pourrai pas</span><span lang="nl">Helaas, ik kan niet</span></label>
+        <label><input type="radio" name="attending" value="no"><span lang="fr">Non, je ne pourrai pas</span><span lang="nl">Helaas, ik kan niet</span></label>
       </div>
       <p class="err" id="att-err"></p>
     </fieldset>
 
     <div class="reveal" id="plus" hidden>
-      <fieldset>
-        <legend><span lang="fr">Venez-vous avec quelqu'un ?</span><span lang="nl">Breng je iemand mee?</span></legend>
-        <div class="opt">
-          <label><input type="radio" name="plusOne" value="yes"><span lang="fr">Oui</span><span lang="nl">Ja</span></label>
-          <label><input type="radio" name="plusOne" value="no"><span lang="fr">Non</span><span lang="nl">Nee, alleen ik</span></label>
+      <div class="f">
+        <label class="t" for="people"><span lang="fr">Combien serez-vous ? <small>(vous compris)</small></span><span lang="nl">Met hoeveel zijn jullie? <small>(jijzelf inbegrepen)</small></span></label>
+        <div class="step">
+          <button type="button" class="sbtn" id="less">−</button>
+          <input type="number" id="people" name="people" min="1" max="10" value="1" inputmode="numeric">
+          <button type="button" class="sbtn" id="more">+</button>
         </div>
-        <p class="err" id="po-err"></p>
-      </fieldset>
-
-      <div class="f" id="pn" hidden>
-        <label class="t" for="plusName"><span lang="fr">Nom de la personne qui vous accompagne</span><span lang="nl">Naam van wie je meebrengt</span></label>
-        <input type="text" id="plusName" name="plusName" maxlength="100" autocomplete="off">
-        <p class="err" id="pn-err"></p>
+        <p class="err" id="people-err"></p>
       </div>
 
       <div class="f">
         <label class="t" for="email"><span lang="fr">Votre adresse e-mail <small>(facultatif)</small></span><span lang="nl">Je e-mailadres <small>(optioneel)</small></span></label>
         <input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="200" aria-describedby="email-note">
-        <p class="hint" id="email-note"><span lang="fr">Elle servira uniquement à vous envoyer un rappel avant la soirée et sera supprimée après l'événement.</span><span lang="nl">We gebruiken het alleen om je vóór het feest een herinnering te sturen en wissen het na het evenement.</span></p>
+        <p class="hint" id="email-note"><span lang="fr">Pour un rappel et pour partager les photos après la soirée. Nous la supprimerons ensuite.</span><span lang="nl">Voor een herinnering en om na het feest de foto's te delen. Daarna wissen we het.</span></p>
         <p class="err" id="email-err"></p>
       </div>
     </div>
@@ -203,7 +169,6 @@ button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--li
     <button type="button" class="ghost" id="again"><span lang="fr">Modifier ma réponse</span><span lang="nl">Mijn antwoord wijzigen</span></button>
   </section>
 
-  <p class="priv"><span lang="fr">Seuls les organisateurs voient les réponses.</span><span lang="nl">Alleen de organisatoren zien de antwoorden.</span></p>
 </main>
 
 <script>
@@ -217,24 +182,26 @@ button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--li
     fr: {
       send: 'Envoyer ma réponse', sending: 'Envoi en cours…',
       errName: 'Veuillez indiquer votre nom.', errChoose: 'Veuillez faire un choix.',
-      errPlus: 'Veuillez indiquer le nom de la personne qui vous accompagne.',
+      errPeople: 'Indiquez un nombre entre 1 et 10.',
       errEmail: 'Cette adresse e-mail ne semble pas correcte.',
+      less: 'Une personne de moins', more: 'Une personne de plus',
       fail: "Désolé, votre réponse n'a pas pu être envoyée. Vérifiez votre connexion et réessayez.",
       yesH: f => `À bientôt, ${f} !`, noH: f => `Merci de nous avoir prévenus, ${f}.`,
       yesP: 'Votre réponse est bien enregistrée. Voici ce que nous avons reçu :',
       noP: 'Vous allez nous manquer. Voici ce que nous avons reçu :',
-      name: 'Nom', coming: 'Présent', plus: 'Accompagnant', email: 'E-mail', msg: 'Message', yes: 'Oui', no: 'Non'
+      name: 'Nom', coming: 'Présent', people: 'Personnes', email: 'E-mail', msg: 'Message', yes: 'Oui', no: 'Non'
     },
     nl: {
       send: 'Mijn antwoord versturen', sending: 'Bezig met versturen…',
       errName: 'Vul je naam in.', errChoose: 'Maak een keuze.',
-      errPlus: 'Vul de naam in van wie je meebrengt.',
+      errPeople: 'Geef een aantal tussen 1 en 10.',
       errEmail: 'Dit e-mailadres lijkt niet te kloppen.',
+      less: 'Eén persoon minder', more: 'Eén persoon meer',
       fail: 'Sorry, je antwoord kon niet worden verstuurd. Controleer je verbinding en probeer opnieuw.',
       yesH: f => `Tot dan, ${f}!`, noH: f => `Bedankt om het te laten weten, ${f}.`,
       yesP: 'Je antwoord is goed ontvangen. Dit hebben we genoteerd:',
       noP: 'We zullen je missen. Dit hebben we genoteerd:',
-      name: 'Naam', coming: 'Aanwezig', plus: 'Plus-one', email: 'E-mail', msg: 'Bericht', yes: 'Ja', no: 'Nee'
+      name: 'Naam', coming: 'Aanwezig', people: 'Personen', email: 'E-mail', msg: 'Bericht', yes: 'Ja', no: 'Nee'
     }
   };
 
@@ -242,17 +209,16 @@ button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--li
   const root = document.documentElement;
   const L = () => root.lang === 'nl' ? 'nl' : 'fr';
   const t = k => T[L()][k];
-  const form = $('rsvp'), plus = $('plus'), pn = $('pn'), done = $('done');
-  const KEY = 'rsvp-last';
+  const form = $('rsvp'), plus = $('plus'), done = $('done');
+  const KEY = 'rsvp-last', MAX = 10;
   let sending = false, last = null;
 
   const val = n => (form.elements[n] && form.elements[n].value || '').trim();
   const radio = n => (form.querySelector(`input[name="${n}"]:checked`) || {}).value || '';
+  const count = () => { const n = Number(val('people')); return Number.isInteger(n) ? n : NaN; };
 
   function sync() {
-    const coming = radio('attending') === 'yes';
-    plus.hidden = !coming;
-    pn.hidden = !(coming && radio('plusOne') === 'yes');
+    plus.hidden = radio('attending') !== 'yes';
   }
 
   // Messages keep their key, so they can be redrawn when the language changes
@@ -272,8 +238,7 @@ button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--li
     mark(!val('name'), 'name-err', 'errName', $('name'));
     mark(!radio('attending'), 'att-err', 'errChoose', null, form.querySelector('input[name=attending]'));
     const coming = radio('attending') === 'yes';
-    mark(coming && !radio('plusOne'), 'po-err', 'errChoose', null, form.querySelector('input[name=plusOne]'));
-    mark(coming && radio('plusOne') === 'yes' && !val('plusName'), 'pn-err', 'errPlus', $('plusName'));
+    mark(coming && !(count() >= 1 && count() <= MAX), 'people-err', 'errPeople', $('people'));
     mark(coming && !!val('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email')), 'email-err', 'errEmail', $('email'));
     if (first) first.focus();
     return !first;
@@ -281,12 +246,10 @@ button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--li
 
   function payload() {
     const coming = radio('attending') === 'yes';
-    const withPlus = coming && radio('plusOne') === 'yes';
     return {
       name: val('name'),
       attending: radio('attending'),
-      plusOne: coming ? radio('plusOne') : 'no',
-      plusName: withPlus ? val('plusName') : '',
+      people: coming ? String(count()) : '0',
       email: coming ? val('email') : '',
       message: val('message'),
       lang: L(),
@@ -300,7 +263,7 @@ button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--li
     $('done-h').textContent = coming ? t('yesH')(first) : t('noH')(first);
     $('done-p').textContent = coming ? t('yesP') : t('noP');
     const rows = [[t('name'), d.name], [t('coming'), coming ? t('yes') : t('no')]];
-    if (coming) rows.push([t('plus'), d.plusOne === 'yes' ? d.plusName : t('no')]);
+    if (coming) rows.push([t('people'), d.people]);
     if (d.email) rows.push([t('email'), d.email]);
     if (d.message) rows.push([t('msg'), d.message]);
     $('done-sum').replaceChildren(...rows.map(([k, v]) => {
@@ -315,8 +278,10 @@ button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--li
 
   function render() {
     for (const b of document.querySelectorAll('[data-set]')) b.setAttribute('aria-pressed', String(b.dataset.set === L()));
-    document.title = 'RSVP · ' + $('title').querySelector(`[lang="${L()}"]`).textContent.trim();
+    document.title = 'RSVP · ' + $('title').textContent.trim();
     $('send').textContent = sending ? t('sending') : t('send');
+    $('less').setAttribute('aria-label', t('less'));
+    $('more').setAttribute('aria-label', t('more'));
     for (const el of document.querySelectorAll('[data-k]')) el.textContent = el.dataset.k ? t(el.dataset.k) : '';
     if (last && !done.hidden) drawDone(last);
   }
@@ -328,12 +293,10 @@ button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--li
     // Email addresses are never kept on the device; wipe any saved by an older version of this page
     if ('email' in d) { delete d.email; try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} }
     $('name').value = d.name || '';
-    $('plusName').value = d.plusName || '';
     $('message').value = d.message || '';
-    for (const [n, v] of [['attending', d.attending], ['plusOne', d.plusOne]]) {
-      const el = form.querySelector(`input[name="${n}"][value="${v}"]`);
-      if (el) el.checked = true;
-    }
+    if (Number(d.people) >= 1) $('people').value = d.people;
+    const el = form.querySelector(`input[name="attending"][value="${d.attending}"]`);
+    if (el) el.checked = true;
   }
 
   async function send(d) {
@@ -353,12 +316,20 @@ button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--li
   form.addEventListener('change', e => {
     sync();
     if (e.target.name === 'attending') setMsg('att-err', '');
-    if (e.target.name === 'plusOne') setMsg('po-err', '');
   });
   form.addEventListener('input', e => {
-    const map = { name: 'name-err', plusName: 'pn-err', email: 'email-err' };
+    const map = { name: 'name-err', people: 'people-err', email: 'email-err' };
     if (map[e.target.id] && e.target.value.trim()) setMsg(map[e.target.id], '', e.target);
   });
+
+  // − / + buttons for the number of people
+  const step = by => {
+    const n = Number.isInteger(count()) ? count() : 1;
+    $('people').value = Math.min(MAX, Math.max(1, n + by));
+    setMsg('people-err', '', $('people'));
+  };
+  $('less').addEventListener('click', () => step(-1));
+  $('more').addEventListener('click', () => step(1));
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
