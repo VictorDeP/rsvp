@@ -73,6 +73,8 @@ button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--li
 #done p{margin:0 0 10px}
 .sum{list-style:none;margin:0 0 16px;padding:12px 14px;background:var(--chip);border-radius:10px;display:grid;gap:2px}
 .sum span{color:var(--soft)}
+.cal{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+a.calbtn,button.calbtn{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1.5px solid var(--accent);border-radius:10px;background:#fff;color:var(--accent);font:600 14px/1.2 Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}
 .note{margin:0 0 14px;padding:8px 12px;border-radius:8px;background:var(--shape2);color:#241a05;font-size:13px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -99,7 +101,9 @@ button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--li
   <button type="button" data-set="nl" lang="nl-BE" title="Nederlands">NL</button>
 </div>
 
-<main>
+<!-- ✏️ Calendar buttons on the confirmation screen use these: keep them the same as on index.html
+     (format YYYY-MM-DDTHH:MM, local time) -->
+<main data-start="2027-06-19T18:00" data-end="2027-06-20T01:00" data-place="Place des Bienfaiteurs, 1030 Schaerbeek">
   <a class="back" href="./"><span lang="fr">← Infos</span><span lang="nl">← Info</span></a>
 
   <!-- Preview banner: shown only until SCRIPT_URL is filled in at the bottom of this file -->
@@ -166,6 +170,10 @@ button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--li
     <h2 id="done-h"></h2>
     <p id="done-p"></p>
     <ul class="sum" id="done-sum"></ul>
+    <div class="cal" id="cal" hidden>
+      <a class="calbtn" id="gcal" href="#" target="_blank" rel="noopener"><span lang="fr">Ajouter à Google Agenda</span><span lang="nl">Toevoegen aan Google Agenda</span></a>
+      <button type="button" class="calbtn" id="ics"><span lang="fr">Ajouter à Apple / Outlook</span><span lang="nl">Toevoegen aan Apple / Outlook</span></button>
+    </div>
     <button type="button" class="ghost" id="again"><span lang="fr">Modifier ma réponse</span><span lang="nl">Mijn antwoord wijzigen</span></button>
   </section>
 
@@ -189,7 +197,8 @@ button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--li
       yesH: f => `À bientôt, ${f} !`, noH: f => `Merci de nous avoir prévenus, ${f}.`,
       yesP: 'Votre réponse est bien enregistrée. Voici ce que nous avons reçu :',
       noP: 'Vous allez nous manquer. Voici ce que nous avons reçu :',
-      name: 'Nom', coming: 'Présent', people: 'Personnes', email: 'E-mail', msg: 'Message', yes: 'Oui', no: 'Non'
+      name: 'Nom', coming: 'Présent', people: 'Personnes', email: 'E-mail', msg: 'Message', yes: 'Oui', no: 'Non',
+      info: 'Infos : '
     },
     nl: {
       send: 'Mijn antwoord versturen', sending: 'Bezig met versturen…',
@@ -201,7 +210,8 @@ button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--li
       yesH: f => `Tot dan, ${f}!`, noH: f => `Bedankt om het te laten weten, ${f}.`,
       yesP: 'Je antwoord is goed ontvangen. Dit hebben we genoteerd:',
       noP: 'We zullen je missen. Dit hebben we genoteerd:',
-      name: 'Naam', coming: 'Aanwezig', people: 'Personen', email: 'E-mail', msg: 'Bericht', yes: 'Ja', no: 'Nee'
+      name: 'Naam', coming: 'Aanwezig', people: 'Personen', email: 'E-mail', msg: 'Bericht', yes: 'Ja', no: 'Nee',
+      info: 'Info: '
     }
   };
 
@@ -211,6 +221,20 @@ button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--li
   const t = k => T[L()][k];
   const form = $('rsvp'), plus = $('plus'), done = $('done');
   const KEY = 'rsvp-last', MAX = 10;
+
+  // Event details for the calendar buttons (from the data- attributes on <main>)
+  const ev = document.querySelector('main').dataset;
+  const parse = s => { const [dd, tt = '00:00'] = s.split('T'); const [y, m, day] = dd.split('-').map(Number); const [h, mi] = tt.split(':').map(Number); return new Date(y, m - 1, day, h, mi); };
+  const start = parse(ev.start), end = parse(ev.end || ev.start);
+  const p2 = n => String(n).padStart(2, '0');
+  const stamp = x => x.getFullYear() + p2(x.getMonth() + 1) + p2(x.getDate()) + 'T' + p2(x.getHours()) + p2(x.getMinutes()) + '00';
+  const infoUrl = () => { let u = location.href; try { u = new URL('./', location.href).href; } catch (e) {} return u.split(/[?#]/)[0] + '?lang=' + L(); };
+  const evTitle = () => $('title').textContent.trim();
+  const gcalUrl = () => 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+    + '&text=' + encodeURIComponent(evTitle())
+    + '&dates=' + stamp(start) + '/' + stamp(end)
+    + '&location=' + encodeURIComponent(ev.place)
+    + '&details=' + encodeURIComponent(t('info') + infoUrl());
   let sending = false, last = null;
 
   const val = n => (form.elements[n] && form.elements[n].value || '').trim();
@@ -274,6 +298,8 @@ button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--li
       li.append(s, document.createTextNode(v));
       return li;
     }));
+    $('cal').hidden = !coming;
+    if (coming) $('gcal').href = gcalUrl();
   }
 
   function render() {
@@ -356,6 +382,22 @@ button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--li
     } finally {
       sending = false; $('send').disabled = false; render();
     }
+  });
+
+  // Apple / Outlook: download a calendar file (same event id as on the info page, so it isn't added twice)
+  $('ics').addEventListener('click', () => {
+    const esc = s => s.replace(/[\\,;]/g, m => '\\' + m).replace(/\n/g, '\\n');
+    const now = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//RSVP site//EN', 'BEGIN:VEVENT',
+      'UID:' + stamp(start) + '-event@rsvp', 'DTSTAMP:' + now,
+      'DTSTART:' + stamp(start), 'DTEND:' + stamp(end),
+      'SUMMARY:' + esc(evTitle()), 'LOCATION:' + esc(ev.place),
+      'DESCRIPTION:' + esc(t('info') + infoUrl()), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+    a.download = 'event.ics';
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   });
 
   $('again').addEventListener('click', () => {
