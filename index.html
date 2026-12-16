@@ -56,6 +56,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .lights{display:block;width:100%;height:clamp(56px,9vw,100px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,5vw,48px);align-items:center;padding-bottom:clamp(88px,11vw,96px)}
 .hero p{font-size:17px;font-weight:600}
+.hero .tag{margin:-4px 0 16px;font:italic 600 clamp(19px,2.6vw,24px)/1.25 Fraunces,Georgia,serif;color:var(--sun)}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:18px}
 .due{font-size:15px;opacity:.9}
 .cal{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:10px}
@@ -107,6 +108,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .charity p{margin:2px 0 0;font-size:15px}
 .charity .give{margin-top:10px;padding-top:8px;border-top:1px solid rgb(0 0 0 / .12)}
 .iban{white-space:nowrap;user-select:all}
+.charity .copyrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px}
+.copybtn{min-height:40px;padding:0 14px;border:1.5px solid rgb(0 0 0 / .2);border-radius:8px;background:#fff;color:inherit;font:700 14px/1 Figtree,system-ui,sans-serif;cursor:pointer}
+.charity .copied{color:inherit;font-weight:600}
 .gifts .soon{color:#5a4518;margin:0}
 @media(max-width:560px){.gw,.charities{grid-template-columns:1fr}}
 
@@ -138,6 +142,7 @@ body{background:#ffffff;color:#013e20}
 .badge .left{background:#013e20;color:#ffffff}
 #fade stop{stop-color:#ffffff}
 .hero .sticker{background:#f4be38;color:#013e20}
+.hero .tag{color:#f4be38}
 #location{background:#faf4e3}
 .how li{background:#ffffff}
 .how .ico{color:#047d41}
@@ -187,6 +192,7 @@ details p{color:#1c5734}
     <div class="wrap">
       <div>
         <h1 id="title">Soirée<wbr>Victor&amp;Renée</h1>
+        <p class="tag"><span lang="fr">On fête nos 8&nbsp;ans ensemble, et nos 32&nbsp;et&nbsp;37&nbsp;ans&nbsp;!</span><span lang="nl">We vieren 8&nbsp;jaar samen, en onze 32&nbsp;en&nbsp;37&nbsp;jaar!</span></p>
         <p><span lang="fr">Samedi 13 mars 2027, dès 18&nbsp;h</span><span lang="nl">Zaterdag 13 maart 2027, vanaf 18 uur</span></p>
         <p><span lang="fr">@ Floribar, place des Bienfaiteurs (Schaerbeek)</span><span lang="nl">@ Floribar, Weldoenersplein (Schaarbeek)</span></p>
         <div class="cta">
@@ -250,7 +256,7 @@ details p{color:#1c5734}
       </div>
       <div>
         <dt>Dress code</dt>
-        <dd><span lang="fr">Huit ans ensemble, deux anniversaires, et une soirée avec celles et ceux qui ont éclairé notre route jusqu'ici. Alors on vous demande une toute petite chose : <b>apportez une lampe (de vélo)</b>. Pas de dress code, pas de thème, juste un peu de lumière sur la piste de danse.</span><span lang="nl">Acht jaar samen, twee verjaardagen, en een avond met de mensen die al die tijd onze weg hebben verlicht. Daarom vragen we je om één klein ding mee te nemen: <b>een (fiets)lampje</b>. Geen dresscode, geen thema, alleen een beetje licht op de dansvloer.</span></dd>
+        <dd><span lang="fr">Une soirée avec celles et ceux qui ont éclairé notre route jusqu'ici. Alors on vous demande une toute petite chose : <b>apportez une lampe (de vélo)</b>. Pas de dress code, pas de thème, juste un peu de lumière sur la piste de danse.</span><span lang="nl">Een avond met de mensen die al die tijd onze weg hebben verlicht. Daarom vragen we je om één klein ding mee te nemen: <b>een (fiets)lampje</b>. Geen dresscode, geen thema, alleen een beetje licht op de dansvloer.</span></dd>
       </div>
     </dl>
   </div>
@@ -305,6 +311,8 @@ details p{color:#1c5734}
             <a href="https://www.citytoocean.org" target="_blank" rel="noopener">City to Ocean</a>
             <p><span lang="fr">Pour des cours d'eau propres, à partir du canal de Bruxelles.</span><span lang="nl">Voor propere waterlopen, te beginnen bij het Brusselse kanaal.</span></p>
             <p class="give"><span lang="fr">Par virement sur <b class="iban">BE66 8940 0007 7543</b>, avec la communication «&nbsp;CityToOcean&nbsp;»</span><span lang="nl">Via overschrijving op <b class="iban">BE66 8940 0007 7543</b>, met mededeling "CityToOcean"</span></p>
+            <!-- ✏️ data-copy is what the button copies: keep it the same as the account number above, without spaces -->
+            <p class="copyrow"><button type="button" class="copybtn" id="copy-iban" data-copy="BE66894000077543"><span lang="fr">Copier l'IBAN</span><span lang="nl">IBAN kopiëren</span></button><span class="copied" id="iban-copied" role="status" aria-live="polite"></span></p>
           </div>
         </div>
       </div>
@@ -336,8 +344,8 @@ details p{color:#1c5734}
 <script>
 {
   const T = {
-    fr: { days: n => `Plus que ${n} jours`, tomorrow: 'C’est demain !', today: 'C’est aujourd’hui !', copied: 'Adresse copiée', rsvp: 'Infos et RSVP : ' },
-    nl: { days: n => `Nog ${n} dagen`, tomorrow: 'Morgen al!', today: 'Vandaag!', copied: 'Adres gekopieerd', rsvp: 'Info en RSVP: ' }
+    fr: { days: n => `Plus que ${n} jours`, tomorrow: 'C’est demain !', today: 'C’est aujourd’hui !', copied: 'Adresse copiée', ibanCopied: 'IBAN copié ✓ Collez-le dans votre app bancaire', rsvp: 'Infos et RSVP : ' },
+    nl: { days: n => `Nog ${n} dagen`, tomorrow: 'Morgen al!', today: 'Vandaag!', copied: 'Adres gekopieerd', ibanCopied: 'IBAN gekopieerd ✓ Plak het in je bankapp', rsvp: 'Info en RSVP: ' }
   };
   const $ = id => document.getElementById(id);
   const root = document.documentElement;
@@ -370,6 +378,7 @@ details p{color:#1c5734}
       + '&location=' + encodeURIComponent(place)
       + '&details=' + encodeURIComponent(t.rsvp + pageUrl + '?lang=' + L());
     $('copied').textContent = '';
+    $('iban-copied').textContent = '';
   }
   for (const b of document.querySelectorAll('[data-set]')) {
     b.addEventListener('click', () => {
@@ -383,6 +392,14 @@ details p{color:#1c5734}
     try { await navigator.clipboard.writeText(place); $('copied').textContent = T[L()].copied; }
     catch (e) { $('copied').textContent = place; }
     setTimeout(() => { $('copied').textContent = ''; }, 2500);
+  });
+
+  // Copy the bank account number, ready to paste into a banking app
+  $('copy-iban').addEventListener('click', async () => {
+    const iban = $('copy-iban').dataset.copy;
+    try { await navigator.clipboard.writeText(iban); $('iban-copied').textContent = T[L()].ibanCopied; }
+    catch (e) { $('iban-copied').textContent = iban; }
+    setTimeout(() => { $('iban-copied').textContent = ''; }, 4000);
   });
 
   $('ics').addEventListener('click', () => {
