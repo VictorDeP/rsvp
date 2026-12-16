@@ -49,7 +49,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .lang{display:inline-flex;flex:none;padding:3px;border-radius:99px;background:rgb(0 0 0 / .28)}
 .lang button{min-width:42px;min-height:38px;border:0;border-radius:99px;background:none;color:#fff;font:700 13px/1 Figtree,system-ui,sans-serif;cursor:pointer}
 .lang button[aria-pressed=true]{background:#fff;color:#22140f}
-@media(max-width:420px){.top .btn{display:none}}
+.top .gift{flex:none;gap:6px;padding:0 15px 0 12px}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* small phones: the gifts button shows only the 🎁, the word stays for screen readers */
+@media(max-width:420px){.top .wrap{gap:8px}.top .name{gap:6px;font-size:15px}.top .name .ico{width:22px;height:15px}.top .gift{padding:0 11px;font-size:18px}.top .gtxt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 
 /* hero */
 .hero{background:var(--field);color:#fff;overflow:hidden}
@@ -171,8 +175,8 @@ details p{color:#1c5734}
 
 <header class="top">
   <div class="wrap">
-    <a class="name" href="#top"><svg class="ico" aria-hidden="true"><use href="#bike"/></svg>SoiréeVictor&amp;Renée</a>
-    <a class="btn" href="rsvp.html">RSVP</a>
+    <a class="name" href="#top"><svg class="ico" aria-hidden="true"><use href="#bike"/></svg><span>Soirée<wbr>Victor&amp;Renée</span></a>
+    <a class="btn gift" href="#gifts"><span aria-hidden="true">🎁</span><span class="gtxt"><span lang="fr">Cadeaux</span><span lang="nl">Cadeaus</span></span></a>
     <div class="lang" role="group" aria-label="Langue · Taal">
       <button type="button" data-set="fr" lang="fr-BE" title="Français">FR</button>
       <button type="button" data-set="nl" lang="nl-BE" title="Nederlands">NL</button>
@@ -192,7 +196,7 @@ details p{color:#1c5734}
     <div class="wrap">
       <div>
         <h1 id="title">Soirée<wbr>Victor&amp;Renée</h1>
-        <p class="tag"><span lang="fr">On fête nos 8&nbsp;ans ensemble, et nos 32&nbsp;et&nbsp;37&nbsp;ans&nbsp;!</span><span lang="nl">We vieren 8&nbsp;jaar samen, en onze 32&nbsp;en&nbsp;37&nbsp;jaar!</span></p>
+        <p class="tag"><span lang="fr">On fête nos 8&nbsp;ans ensemble, et nos 29e&nbsp;et&nbsp;30e&nbsp;anniversaires&nbsp;!</span><span lang="nl">We vieren 8&nbsp;jaar samen, en onze 29ste&nbsp;en&nbsp;30ste&nbsp;verjaardag!</span></p>
         <p><span lang="fr">Samedi 13 mars 2027, dès 18&nbsp;h</span><span lang="nl">Zaterdag 13 maart 2027, vanaf 18 uur</span></p>
         <p><span lang="fr">@ Floribar, place des Bienfaiteurs (Schaerbeek)</span><span lang="nl">@ Floribar, Weldoenersplein (Schaarbeek)</span></p>
         <div class="cta">
@@ -252,11 +256,11 @@ details p{color:#1c5734}
       </div>
       <div>
         <dt><span lang="fr">À manger</span><span lang="nl">Eten</span></dt>
-        <dd><span lang="fr">Nous prévoyons quelques bouchées apéritives, mais pas de repas complet. Snacks et pizzerias dans les environs.</span><span lang="nl">We voorzien enkele hapjes, maar geen volledige maaltijd. Snacks en pizzeria's in de omgeving.</span></dd>
+        <dd><span lang="fr">Nous prévoyons quelques bouchées apéritives, mais pas de repas complet. Nous recommandons ces restos du quartier&nbsp;: Brasserie 'T potverdoemmeke, Snack Bienfaiteur, Pizzeria Saco et Café Live Central Park.</span><span lang="nl">We voorzien enkele hapjes, maar geen volledige maaltijd. We raden de volgende restaurants in de buurt aan: Brasserie 'T potverdoemmeke, Snack Bienfaiteur, Pizzeria Saco en Café Live Central Park.</span></dd>
       </div>
       <div>
         <dt>Dress code</dt>
-        <dd><span lang="fr">Une soirée avec celles et ceux qui ont éclairé notre route jusqu'ici. Alors on vous demande une toute petite chose : <b>apportez une lampe (de vélo)</b>. Pas de dress code, pas de thème, juste un peu de lumière sur la piste de danse.</span><span lang="nl">Een avond met de mensen die al die tijd onze weg hebben verlicht. Daarom vragen we je om één klein ding mee te nemen: <b>een (fiets)lampje</b>. Geen dresscode, geen thema, alleen een beetje licht op de dansvloer.</span></dd>
+        <dd><span lang="fr">Huit ans ensemble, deux anniversaires, et une soirée avec celles et ceux qui ont éclairé notre route jusqu'ici. Alors on vous demande une toute petite chose : apportez une lampe (de vélo). Pas de dress code, pas de thème, juste un peu de lumière sur la piste de danse.</span><span lang="nl">Acht jaar samen, twee verjaardagen, en een avond met de mensen die al die tijd onze weg hebben verlicht. Daarom vragen we je om één klein ding mee te nemen: een (fiets)lampje. Geen dresscode, geen thema, alleen een beetje licht op de dansvloer.</span></dd>
       </div>
     </dl>
   </div>
@@ -278,8 +282,8 @@ details p{color:#1c5734}
           <p lang="fr">Lignes 25 et 62, arrêt Bienfaiteurs. Depuis la gare du Nord ou Rogier : tram 25 direction Boondael. Depuis la gare de Meiser : tram 25 direction Rogier.</p>
           <p lang="nl">Lijnen 25 en 62, halte Weldoeners. Vanaf Brussel-Noord of Rogier: tram 25 richting Boondaal. Vanaf station Meiser: tram 25 richting Rogier.</p></li>
         <li><b>Bus</b>
-          <p lang="fr">Ligne 65, arrêt Bienfaiteurs, depuis la gare Centrale ou Madou (direction Machelen). La nuit : Noctis N04, les nuits de vendredi et samedi.</p>
-          <p lang="nl">Lijn 65, halte Weldoeners, vanaf Brussel-Centraal of Madou (richting Machelen). 's Nachts: Noctis N04, op vrijdag- en zaterdagnacht.</p></li>
+          <p lang="fr">Ligne 65, arrêt Bienfaiteurs, depuis la gare Centrale ou Madou (direction Machelen). La nuit : Noctis N04, les nuits du samedi.</p>
+          <p lang="nl">Lijn 65, halte Weldoeners, vanaf Brussel-Centraal of Madou (richting Machelen). 's Nachts: Noctis N04, op zaterdagnacht.</p></li>
         <li><b><svg class="ico" aria-hidden="true"><use href="#bike"/></svg><span lang="fr">Vélo</span><span lang="nl">Fiets</span></b>
           <p lang="fr">Parking pour vélos partagés (Dott, Voi, ...) dans la rue, station Villo! Bienfaiteurs tout près.</p>
           <p lang="nl">Parking voor deelfietsen (Dott, Voi, ...) in de straat, Villo!-station Weldoeners vlakbij.</p></li>
@@ -299,13 +303,13 @@ details p{color:#1c5734}
       </svg>
       <div>
         <h2><span lang="fr">Pas de cadeaux, merci</span><span lang="nl">Geen cadeaus, bedankt</span></h2>
-        <p><span lang="fr">Votre présence est le cadeau &lt;3 Mais on vous invite à rejoindre l'un des deux dons groupés pour ces associations qui nous tiennent à cœur :</span><span lang="nl">Jullie aanwezigheid is het cadeau &lt;3 Wel nodigen we jullie uit om mee te doen aan een van de twee groepsgiften voor deze organisaties die ons nauw aan het hart liggen:</span></p>
+        <p><span lang="fr">Votre présence est le cadeau &lt;3 Mais on vous invite à rejoindre l'un des deux dons groupés pour ces associations qui nous tiennent à cœur&nbsp;:</span><span lang="nl">Jullie aanwezigheid is het cadeau &lt;3 Wel nodigen we jullie uit om bij te dragen aan een van de twee groepsgiften voor onderstaande organisaties die ons nauw aan het hart liggen:</span></p>
         <!-- ✏️ How to give: the last line of each card -->
         <div class="charities">
           <div class="charity">
             <a href="https://www.komoptegenkanker.be" target="_blank" rel="noopener">Kom op tegen Kanker</a>
             <p><span lang="fr">Recherche, prévention et soutien aux patients atteints de cancer.</span><span lang="nl">Onderzoek, preventie en steun aan mensen met kanker.</span></p>
-            <p class="give"><a href="https://www.komoptegenkanker.be/acties/een-nieuwe-mijlpaal-victor-renee-8-years-together" target="_blank" rel="noopener"><span lang="fr">Donner via notre page de collecte →</span><span lang="nl">Geef via onze actiepagina →</span></a></p>
+            <p class="give"><a href="https://www.komoptegenkanker.be/acties/een-nieuwe-mijlpaal-victor-renee-8-years-together" target="_blank" rel="noopener"><span lang="fr">Donner via cette page de collecte →</span><span lang="nl">Doneer hier via onze actiepagina →</span></a></p>
           </div>
           <div class="charity">
             <a href="https://www.citytoocean.org" target="_blank" rel="noopener">City to Ocean</a>
