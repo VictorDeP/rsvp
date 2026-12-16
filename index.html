@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
 <meta name="robots" content="noindex, nofollow">
-<title>Victor&amp;RenéeSoirée</title>
-<meta name="description" content="Victor&amp;RenéeSoirée · RSVP">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 80'%3E%3Cg fill='none' stroke='%23c93a24' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='28' cy='56' r='19'/%3E%3Ccircle cx='100' cy='56' r='19'/%3E%3Cpath d='M28 56H58L50 26ZM50 26H88M58 56L91 34M86 22L100 56M77 12h12'/%3E%3C/g%3E%3C/svg%3E">
+<title>SoiréeVictor&amp;Renée</title>
+<meta name="description" content="SoiréeVictor&amp;Renée · RSVP">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 80'%3E%3Cg fill='none' stroke='%23047d41' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='28' cy='56' r='19'/%3E%3Ccircle cx='100' cy='56' r='19'/%3E%3Cpath d='M28 56H58L50 26ZM50 26H88M58 56L91 34M86 22L100 56M77 12h12'/%3E%3C/g%3E%3C/svg%3E">
 <script>
   // Picks French or Dutch before the page draws: ?lang=nl in the link, then the guest's last choice, then their browser language.
   {
@@ -115,6 +115,34 @@ details p{margin:0 0 14px;color:var(--soft)}
 .final p{opacity:.92;margin-bottom:16px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
+<!-- ✏️ COLOUR THEME (forest & gold): change colours here only -->
+<style id="theme">
+:root{--ink:#013e20;--soft:#1c5734;--line:#d5f1e0;--chip:#d5f1e0;--field:#047d41;--sun:#ffffff;--indigo:#047d41}
+body{background:#ffffff;color:#013e20}
+.top{background:#047d41;color:#ffffff}
+.top .ico{color:#ffffff}
+.hero,.final{background:#047d41;color:#ffffff}
+.cal a,.cal button{color:#ffffff}
+.btn{background:#f4be38;color:#013e20}
+.btn.dark{background:#047d41;color:#fff}
+.btn.line{background:#ffffff;color:#013e20;border-color:#d5f1e0}
+.badge{background:#ffffff;color:#013e20}
+.badge .left{background:#013e20;color:#ffffff}
+#fade stop{stop-color:#ffffff}
+#location{background:#faf4e3}
+.how li{background:#ffffff}
+.how .ico{color:#047d41}
+.gifts{background:#f4be38;color:#013e20}
+.gifts .soon{color:#1c5734}
+.charity{background:rgb(255 255 255 / .4)}
+.heart path:first-of-type{fill:#047d41}
+details p{color:#1c5734}
+#wire{stroke:rgb(0 0 0 / .4)}
+#bulbs circle{fill:rgb(244 190 56 / .2)}
+#bulbs ellipse:nth-of-type(3n+1){fill:#f4be38}
+#bulbs ellipse:nth-of-type(3n+2){fill:#ffffff}
+#bulbs ellipse:nth-of-type(3n){fill:#ffffff}
+</style>
 </head>
 <!-- HOW TO EDIT: every text appears twice, once with lang="fr" and once with lang="nl". Change both. -->
 <body>
@@ -129,7 +157,7 @@ details p{margin:0 0 14px;color:var(--soft)}
 
 <header class="top">
   <div class="wrap">
-    <a class="name" href="#top"><svg class="ico" aria-hidden="true"><use href="#bike"/></svg>Victor&amp;RenéeSoirée</a>
+    <a class="name" href="#top"><svg class="ico" aria-hidden="true"><use href="#bike"/></svg>SoiréeVictor&amp;Renée</a>
     <a class="btn" href="rsvp.html">RSVP</a>
     <div class="lang" role="group" aria-label="Langue · Taal">
       <button type="button" data-set="fr" lang="fr-BE" title="Français">FR</button>
@@ -139,19 +167,19 @@ details p{margin:0 0 14px;color:var(--soft)}
 </header>
 
 <main>
-  <!-- ✏️ DATE AND PLACE: change the date in the two lines below, in the yellow wheel, and on rsvp.html.
+  <!-- ✏️ DATE AND PLACE: change the date in the two lines below, in the wheel, and on rsvp.html.
        data-start / data-end feed the countdown and "Add to calendar" (format YYYY-MM-DDTHH:MM, local time).
        data-place is the address used by the map button, the copy button and the calendar entry. -->
-  <section class="hero" id="top" data-start="2027-06-19T18:00" data-end="2027-06-20T01:00" data-place="Place des Bienfaiteurs, 1030 Schaerbeek">
+  <section class="hero" id="top" data-start="2027-03-13T18:00" data-end="2027-03-14T01:00" data-place="Floribar, Place des Bienfaiteurs, 1030 Schaerbeek">
     <svg class="lights" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true">
       <path id="wire" d="M-10 18 Q300 150 600 40 Q900 150 1210 18" fill="none" stroke="rgb(0 0 0 / .35)" stroke-width="2.5"/>
       <g id="bulbs"></g>
     </svg>
     <div class="wrap">
       <div>
-        <h1 id="title">Victor&amp;<wbr>Renée<wbr>Soirée</h1>
-        <p><span lang="fr">Samedi 19 juin 2027, dès 18&nbsp;h</span><span lang="nl">Zaterdag 19 juni 2027, vanaf 18 uur</span></p>
-        <p><span lang="fr">Dans un bar de notre rue, près de la place des Bienfaiteurs (Schaerbeek)</span><span lang="nl">In een café in onze straat, vlak bij het Weldoenersplein (Schaarbeek)</span></p>
+        <h1 id="title">Soirée<wbr>Victor&amp;Renée</h1>
+        <p><span lang="fr">Samedi 13 mars 2027, dès 18&nbsp;h</span><span lang="nl">Zaterdag 13 maart 2027, vanaf 18 uur</span></p>
+        <p><span lang="fr">@ Floribar, place des Bienfaiteurs (Schaerbeek)</span><span lang="nl">@ Floribar, Weldoenersplein (Schaarbeek)</span></p>
         <div class="cta">
           <a class="btn" href="rsvp.html"><span lang="fr">Je réponds</span><span lang="nl">Laat het ons weten</span></a>
           <span class="due"><span lang="fr">avant le 1er mars</span><span lang="nl">vóór 1 maart</span></span>
@@ -179,8 +207,8 @@ details p{margin:0 0 14px;color:var(--soft)}
           <circle r="146" fill="none" stroke="#5b5346" stroke-width="8"/>
           <circle r="158" fill="none" stroke="#241a05" stroke-width="16"/>
         </svg>
-        <div class="d">19</div>
-        <div class="m"><span lang="fr">juin 2027</span><span lang="nl">juni 2027</span></div>
+        <div class="d">13</div>
+        <div class="m"><span lang="fr">mars 2027</span><span lang="nl">maart 2027</span></div>
         <div class="left" id="left" hidden></div>
       </div>
     </div>
@@ -190,31 +218,32 @@ details p{margin:0 0 14px;color:var(--soft)}
   <div class="wrap">
     <dl class="info">
       <div>
-        <dt><span lang="fr">Boissons</span><span lang="nl">Drankjes</span></dt>
-        <dd><span lang="fr">Les premiers verres sont offerts, ensuite chacun paie les siens.</span><span lang="nl">De eerste drankjes zijn van ons, daarna betaalt iedereen zelf.</span></dd>
+        <dt><span lang="fr">Boissons</span><span lang="nl">Drank</span></dt>
+        <dd><span lang="fr">Les premiers verres sont offerts par nous, bien sûr ! Ensuite, chacun paie ses consommations.</span><span lang="nl">De eerste drankjes zijn op onze kosten, daarna betaal je zelf!</span></dd>
       </div>
       <div>
         <dt><span lang="fr">À manger</span><span lang="nl">Eten</span></dt>
-        <dd><span lang="fr">Petites bouchées, pas de repas.</span><span lang="nl">Hapjes, geen maaltijd.</span></dd>
+        <dd><span lang="fr">Nous prévoyons quelques bouchées apéritives, pas de repas complet.</span><span lang="nl">We voorzien enkele hapjes, geen volledige maaltijd.</span></dd>
       </div>
       <div>
         <dt>Dress code</dt>
-        <dd><span lang="fr">Venez comme vous êtes, avec une lumière de vélo.</span><span lang="nl">Kom zoals je bent, met een fietslicht.</span></dd>
+        <dd><span lang="fr">Pas de dress code particulier, mais apportez votre lumière de vélo !</span><span lang="nl">Geen specifieke dresscode, maar neem je fietslichtjes mee!</span></dd>
       </div>
     </dl>
   </div>
 
-  <!-- ✏️ LOCATION: once you know the bar, change the address below and data-place at the top -->
+  <!-- ✏️ LOCATION: the map, copy and calendar buttons use data-place at the top of the page -->
   <section class="band" id="location">
     <div class="wrap cols">
       <div>
         <h2><span lang="fr">Lieu</span><span lang="nl">Locatie</span></h2>
-        <address class="addr"><span lang="fr">Un bar de notre rue<br>près de la place des Bienfaiteurs<br>1030 Schaerbeek</span><span lang="nl">Een café in onze straat<br>vlak bij het Weldoenersplein<br>1030 Schaarbeek</span></address>
+        <address class="addr"><span lang="fr">Floribar<br>Place des Bienfaiteurs<br>1030 Schaerbeek</span><span lang="nl">Floribar<br>Weldoenersplein<br>1030 Schaarbeek</span></address>
         <div class="loc-btns">
-          <a class="btn dark" id="maps" href="https://www.google.com/maps/search/?api=1&amp;query=Place%20des%20Bienfaiteurs%2C%201030%20Schaerbeek" target="_blank" rel="noopener"><span lang="fr">Ouvrir dans Google Maps</span><span lang="nl">Openen in Google Maps</span></a>
+          <a class="btn dark" id="maps" href="https://www.google.com/maps/search/?api=1&amp;query=Floribar%2C%20Place%20des%20Bienfaiteurs%2C%201030%20Schaerbeek" target="_blank" rel="noopener"><span lang="fr">Ouvrir dans Google Maps</span><span lang="nl">Openen in Google Maps</span></a>
           <button class="btn line" type="button" id="copy"><span lang="fr">Copier l'adresse</span><span lang="nl">Adres kopiëren</span></button>
           <span class="copied" id="copied" role="status" aria-live="polite"></span>
-        </div>      </div>
+        </div>
+      </div>
       <ul class="how">
         <li><b>Tram</b>
           <p lang="fr">Lignes 25 et 62, arrêt Bienfaiteurs. Depuis la gare du Nord ou Rogier : tram 25 direction Boondael. Depuis la gare de Meiser : tram 25 direction Rogier.</p>

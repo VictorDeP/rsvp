@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>RSVP</title>
 <meta name="description" content="Serez-vous des nôtres ? · Ben jij erbij?">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 80'%3E%3Cg fill='none' stroke='%23c93a24' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='28' cy='56' r='19'/%3E%3Ccircle cx='100' cy='56' r='19'/%3E%3Cpath d='M28 56H58L50 26ZM50 26H88M58 56L91 34M86 22L100 56M77 12h12'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 80'%3E%3Cg fill='none' stroke='%23047d41' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='28' cy='56' r='19'/%3E%3Ccircle cx='100' cy='56' r='19'/%3E%3Cpath d='M28 56H58L50 26ZM50 26H88M58 56L91 34M86 22L100 56M77 12h12'/%3E%3C/g%3E%3C/svg%3E">
 <script>
   // Picks French or Dutch before the page draws: ?lang=nl in the link, then the guest's last choice, then their browser language.
   {
@@ -78,6 +78,10 @@ a.calbtn,button.calbtn{display:inline-flex;align-items:center;min-height:40px;pa
 .note{margin:0 0 14px;padding:8px 12px;border-radius:8px;background:var(--shape2);color:#241a05;font-size:13px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<style id="theme">
+:root{--field:#047d41;--shape:#1f9558;--shape2:#f4be38;--ink:#013e20;--soft:#4b6b58;--line:#d5f1e0;--chip:#f0eee9;--accent:#047d41}
+#send{background:#f4be38;color:#013e20}
+</style>
 </head>
 <!-- HOW TO EDIT: every text appears twice, once with lang="fr" and once with lang="nl". Change both. -->
 <body>
@@ -103,15 +107,15 @@ a.calbtn,button.calbtn{display:inline-flex;align-items:center;min-height:40px;pa
 
 <!-- ✏️ Calendar buttons on the confirmation screen use these: keep them the same as on index.html
      (format YYYY-MM-DDTHH:MM, local time) -->
-<main data-start="2027-06-19T18:00" data-end="2027-06-20T01:00" data-place="Place des Bienfaiteurs, 1030 Schaerbeek">
+<main data-start="2027-03-13T18:00" data-end="2027-03-14T01:00" data-place="Floribar, Place des Bienfaiteurs, 1030 Schaerbeek">
   <a class="back" href="./"><span lang="fr">← Infos</span><span lang="nl">← Info</span></a>
 
   <!-- Preview banner: shown only until SCRIPT_URL is filled in at the bottom of this file -->
   <p class="note" id="demo" hidden><span lang="fr">Mode aperçu : les réponses ne sont pas encore enregistrées. Voir le README pour connecter votre Google Sheet.</span><span lang="nl">Voorbeeldmodus: antwoorden worden nog niet opgeslagen. Zie de README om je Google Sheet te koppelen.</span></p>
 
   <!-- ✏️ EVENT DETAILS: edit these lines -->
-  <h1 id="title">Victor&amp;<wbr>Renée<wbr>Soirée</h1>
-  <p class="meta"><span lang="fr">Samedi 19 juin 2027, dès 18&nbsp;h · près de la place des Bienfaiteurs</span><span lang="nl">Zaterdag 19 juni 2027, vanaf 18 uur · vlak bij het Weldoenersplein</span></p>
+  <h1 id="title">Soirée<wbr>Victor&amp;Renée</h1>
+  <p class="meta"><span lang="fr">Samedi 13 mars 2027, dès 18&nbsp;h · Floribar, place des Bienfaiteurs</span><span lang="nl">Zaterdag 13 maart 2027, vanaf 18 uur · Floribar, Weldoenersplein</span></p>
   <p class="meta"><span lang="fr">Répondez avant le 1er mars.</span><span lang="nl">Antwoord vóór 1 maart.</span></p>
   <!-- end of event details -->
 
