@@ -54,7 +54,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 /* hero */
 .hero{background:var(--field);color:#fff;overflow:hidden}
 .lights{display:block;width:100%;height:clamp(56px,9vw,100px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,5vw,48px);align-items:center;padding-bottom:clamp(32px,6vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,5vw,48px);align-items:center;padding-bottom:clamp(88px,11vw,96px)}
 .hero p{font-size:17px;font-weight:600}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:18px}
 .due{font-size:15px;opacity:.9}
@@ -68,7 +68,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .wheel{position:absolute;inset:0;width:100%;height:100%}
 .spin{transform-box:fill-box;transform-origin:center;animation:spin 60s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:560px){.hero .wrap{grid-template-columns:1fr}.badge{width:170px;order:-1;justify-self:center}}
+.hero{position:relative}
+.hero .sticker{position:absolute;right:clamp(14px,3vw,36px);bottom:clamp(20px,2.5vw,28px);z-index:1;display:flex;align-items:center;gap:8px;margin:0;padding:10px 16px;border-radius:12px;background:#f4be38;color:#013e20;font:700 16px/1.2 Figtree,system-ui,sans-serif;white-space:nowrap;transform:rotate(-4deg);box-shadow:0 6px 16px rgb(0 0 0 / .25);outline:2px dashed rgb(0 0 0 / .25);outline-offset:-6px}
+.lamp{width:30px;height:23px;flex:none}
+/* red rear light flashing on an irregular rhythm */
+.lamp .on{animation:flash 3.1s linear infinite}
+@keyframes flash{0%,5%{opacity:1}6%,11%{opacity:0}12%,15%{opacity:1}16%,38%{opacity:0}39%,47%{opacity:1}48%,51%{opacity:0}52%,54%{opacity:1}55%,57%{opacity:0}58%,61%{opacity:1}62%,83%{opacity:0}84%,90%{opacity:1}91%,100%{opacity:0}}
+@media(max-width:560px){.hero .wrap{grid-template-columns:1fr}.badge{width:170px;order:-1;justify-self:center}.hero .wrap{padding-bottom:84px}.hero .sticker{white-space:normal;width:max-content;max-width:170px;font-size:14px;padding:9px 12px;gap:6px}.hero .lamp{width:28px;height:21px}}
 
 /* info list */
 .info{margin:0;padding:clamp(28px,5vw,44px) 0 clamp(20px,4vw,32px)}
@@ -99,6 +105,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .charity{background:rgb(255 255 255 / .6);border-radius:12px;padding:12px 14px}
 .charity a{font-weight:700}
 .charity p{margin:2px 0 0;font-size:15px}
+.charity .give{margin-top:10px;padding-top:8px;border-top:1px solid rgb(0 0 0 / .12)}
+.iban{white-space:nowrap;user-select:all}
 .gifts .soon{color:#5a4518;margin:0}
 @media(max-width:560px){.gw,.charities{grid-template-columns:1fr}}
 
@@ -129,6 +137,7 @@ body{background:#ffffff;color:#013e20}
 .badge{background:#ffffff;color:#013e20}
 .badge .left{background:#013e20;color:#ffffff}
 #fade stop{stop-color:#ffffff}
+.hero .sticker{background:#f4be38;color:#013e20}
 #location{background:#faf4e3}
 .how li{background:#ffffff}
 .how .ico{color:#047d41}
@@ -212,6 +221,20 @@ details p{color:#1c5734}
         <div class="left" id="left" hidden></div>
       </div>
     </div>
+    <!-- ✏️ STICKER in the bottom-right corner of this section -->
+    <p class="sticker">
+        <svg class="lamp" viewBox="0 0 32 24" aria-hidden="true">
+          <circle class="on" cx="16" cy="12" r="11.5" fill="#ff3b2f" fill-opacity=".35"/>
+          <rect x="10" y="2" width="12" height="20" rx="5" fill="#013e20"/>
+          <rect x="12.5" y="4.5" width="7" height="15" rx="3.5" fill="#7d1a12"/>
+          <g class="on">
+            <rect x="12.5" y="4.5" width="7" height="15" rx="3.5" fill="#ff2b1c"/>
+            <rect x="14" y="6" width="1.6" height="5" rx=".8" fill="#fff" fill-opacity=".7"/>
+            <path d="M7 6.5 3.5 4.5M6 12H2M7 17.5l-3.5 2M25 6.5l3.5-2M26 12h4M25 17.5l3.5 2" stroke="#e3261c" stroke-width="2" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <span lang="fr">Apportez une lampe (de&nbsp;vélo)&nbsp;!</span><span lang="nl">Breng een (fiets)lampje&nbsp;mee!</span>
+    </p>
   </section>
 
   <!-- ✏️ PRACTICAL INFO: one row per topic -->
@@ -223,23 +246,23 @@ details p{color:#1c5734}
       </div>
       <div>
         <dt><span lang="fr">À manger</span><span lang="nl">Eten</span></dt>
-        <dd><span lang="fr">Nous prévoyons quelques bouchées apéritives, pas de repas complet.</span><span lang="nl">We voorzien enkele hapjes, geen volledige maaltijd.</span></dd>
+        <dd><span lang="fr">Nous prévoyons quelques bouchées apéritives, mais pas de repas complet. Snacks et pizzerias dans les environs.</span><span lang="nl">We voorzien enkele hapjes, maar geen volledige maaltijd. Snacks en pizzeria's in de omgeving.</span></dd>
       </div>
       <div>
         <dt>Dress code</dt>
-        <dd><span lang="fr">Pas de dress code particulier, mais apportez votre lumière de vélo !</span><span lang="nl">Geen specifieke dresscode, maar neem je fietslichtjes mee!</span></dd>
+        <dd><span lang="fr">Huit ans ensemble, deux anniversaires, et une soirée avec celles et ceux qui ont éclairé notre route jusqu'ici. Alors on vous demande une toute petite chose : <b>apportez une lampe (de vélo)</b>. Pas de dress code, pas de thème, juste un peu de lumière sur la piste de danse.</span><span lang="nl">Acht jaar samen, twee verjaardagen, en een avond met de mensen die al die tijd onze weg hebben verlicht. Daarom vragen we je om één klein ding mee te nemen: <b>een (fiets)lampje</b>. Geen dresscode, geen thema, alleen een beetje licht op de dansvloer.</span></dd>
       </div>
     </dl>
   </div>
 
-  <!-- ✏️ LOCATION: the map, copy and calendar buttons use data-place at the top of the page -->
+  <!-- ✏️ LOCATION: the Google Maps button opens the link below; the copy and calendar buttons use data-place at the top of the page -->
   <section class="band" id="location">
     <div class="wrap cols">
       <div>
         <h2><span lang="fr">Lieu</span><span lang="nl">Locatie</span></h2>
         <address class="addr"><span lang="fr">Floribar<br>Place des Bienfaiteurs<br>1030 Schaerbeek</span><span lang="nl">Floribar<br>Weldoenersplein<br>1030 Schaarbeek</span></address>
         <div class="loc-btns">
-          <a class="btn dark" id="maps" href="https://www.google.com/maps/search/?api=1&amp;query=Floribar%2C%20Place%20des%20Bienfaiteurs%2C%201030%20Schaerbeek" target="_blank" rel="noopener"><span lang="fr">Ouvrir dans Google Maps</span><span lang="nl">Openen in Google Maps</span></a>
+          <a class="btn dark" id="maps" href="https://www.google.com/maps/place/Floribar+schaerbeek/@50.8582596,4.3823515,17z/data=!3m1!4b1!4m6!3m5!1s0x47c3c3002c4da491:0x733a7599ca219124!8m2!3d50.8582562!4d4.3849264!16s%2Fg%2F11ywp5c9v6" target="_blank" rel="noopener"><span lang="fr">Ouvrir dans Google Maps</span><span lang="nl">Openen in Google Maps</span></a>
           <button class="btn line" type="button" id="copy"><span lang="fr">Copier l'adresse</span><span lang="nl">Adres kopiëren</span></button>
           <span class="copied" id="copied" role="status" aria-live="polite"></span>
         </div>
@@ -270,19 +293,20 @@ details p{color:#1c5734}
       </svg>
       <div>
         <h2><span lang="fr">Pas de cadeaux, merci</span><span lang="nl">Geen cadeaus, bedankt</span></h2>
-        <p><span lang="fr">Votre présence nous suffit. Si vous souhaitez marquer le coup, faites plutôt un don à l'une de ces associations :</span><span lang="nl">Jullie aanwezigheid is genoeg. Wil je toch iets doen, steun dan liever een van deze organisaties:</span></p>
+        <p><span lang="fr">Votre présence est le cadeau &lt;3 Mais on vous invite à rejoindre l'un des deux dons groupés pour ces associations qui nous tiennent à cœur :</span><span lang="nl">Jullie aanwezigheid is het cadeau &lt;3 Wel nodigen we jullie uit om mee te doen aan een van de twee groepsgiften voor deze organisaties die ons nauw aan het hart liggen:</span></p>
+        <!-- ✏️ How to give: the last line of each card -->
         <div class="charities">
           <div class="charity">
             <a href="https://www.komoptegenkanker.be" target="_blank" rel="noopener">Kom op tegen Kanker</a>
             <p><span lang="fr">Recherche, prévention et soutien aux patients atteints de cancer.</span><span lang="nl">Onderzoek, preventie en steun aan mensen met kanker.</span></p>
+            <p class="give"><a href="https://www.komoptegenkanker.be/acties/een-nieuwe-mijlpaal-victor-renee-8-years-together" target="_blank" rel="noopener"><span lang="fr">Donner via notre page de collecte →</span><span lang="nl">Geef via onze actiepagina →</span></a></p>
           </div>
           <div class="charity">
             <a href="https://www.citytoocean.org" target="_blank" rel="noopener">City to Ocean</a>
-            <p><span lang="fr">Pour des cours d'eau propres et pleins de vie, à partir du canal de Bruxelles.</span><span lang="nl">Voor propere waterlopen vol leven, te beginnen bij het Brusselse kanaal.</span></p>
+            <p><span lang="fr">Pour des cours d'eau propres, à partir du canal de Bruxelles.</span><span lang="nl">Voor propere waterlopen, te beginnen bij het Brusselse kanaal.</span></p>
+            <p class="give"><span lang="fr">Par virement sur <b class="iban">BE66 8940 0007 7543</b>, avec la communication «&nbsp;CityToOcean&nbsp;»</span><span lang="nl">Via overschrijving op <b class="iban">BE66 8940 0007 7543</b>, met mededeling "CityToOcean"</span></p>
           </div>
         </div>
-        <!-- ✏️ Replace with your group collection link or bank account details -->
-        <p class="soon"><span lang="fr">Les détails pour donner suivent.</span><span lang="nl">Hoe je kunt geven, volgt nog.</span></p>
       </div>
     </div>
   </section>
@@ -331,8 +355,6 @@ details p{color:#1c5734}
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const day = new Date(start); day.setHours(0, 0, 0, 0);
   const daysLeft = Math.round((day - today) / 86400000);
-
-  $('maps').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place);
 
   function render() {
     const t = T[L()];
